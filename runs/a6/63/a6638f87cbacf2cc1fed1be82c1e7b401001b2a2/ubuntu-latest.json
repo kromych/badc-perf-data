@@ -1,0 +1,2357 @@
+{
+ "schema": 3,
+ "taken": "2026-12-09T15:26:14Z",
+ "commit": {
+  "sha": "a6638f87cbacf2cc1fed1be82c1e7b401001b2a2",
+  "branch": "debt/release-0.5.3"
+ },
+ "machine": {
+  "system": "Linux",
+  "release": "7.0.0-1020-azure",
+  "arch": "x86_64",
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "image": "ubuntu-26.04",
+  "runner": "ubuntu-latest",
+  "clock": "not held: the runs are not pinned to a CPU whose governor this host exposes"
+ },
+ "runs_per_fixture": 3,
+ "compilers": [
+  {
+   "name": "badc",
+   "version": "badc 0.5.3 (gcc-compatible, GNU C 4.3.0, git 55954e8813fd)",
+   "flags": []
+  },
+  {
+   "name": "badc -O",
+   "version": "badc 0.5.3 (gcc-compatible, GNU C 4.3.0, git 55954e8813fd)",
+   "flags": [
+    "-O",
+    "-DNDEBUG"
+   ]
+  },
+  {
+   "name": "tcc",
+   "version": "tcc version 0.9.28-perf (x86_64 Linux)",
+   "flags": [
+    "-B/home/runner/work/badc/badc/tests/perf/build",
+    "-I/home/runner/work/badc/badc/tests/perf/build/include",
+    "-L/home/runner/work/badc/badc/tests/perf/build",
+    "-lm"
+   ]
+  },
+  {
+   "name": "ccc -O2",
+   "version": "ccc (Claude's C Compiler, GCC-compatible) 14.2.0",
+   "flags": [
+    "-O2",
+    "-DNDEBUG",
+    "-idirafter",
+    "/usr/lib/gcc/x86_64-linux-gnu/15/include",
+    "-lm"
+   ]
+  },
+  {
+   "name": "clang -O0",
+   "version": "Ubuntu clang version 21.1.8 (6ubuntu1)",
+   "flags": [
+    "-O0",
+    "-lm"
+   ]
+  },
+  {
+   "name": "clang -O2",
+   "version": "Ubuntu clang version 21.1.8 (6ubuntu1)",
+   "flags": [
+    "-O2",
+    "-DNDEBUG",
+    "-lm"
+   ]
+  },
+  {
+   "name": "clang -O2 -march=x86-64-v3",
+   "version": "Ubuntu clang version 21.1.8 (6ubuntu1)",
+   "flags": [
+    "-O2",
+    "-DNDEBUG",
+    "-march=x86-64-v3",
+    "-lm"
+   ],
+   "level": "x86-64-v3"
+  },
+  {
+   "name": "gcc -O0",
+   "version": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+   "flags": [
+    "-O0",
+    "-lm"
+   ]
+  },
+  {
+   "name": "gcc -O2",
+   "version": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+   "flags": [
+    "-O2",
+    "-DNDEBUG",
+    "-lm"
+   ]
+  },
+  {
+   "name": "gcc -O2 -march=x86-64-v3",
+   "version": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+   "flags": [
+    "-O2",
+    "-DNDEBUG",
+    "-march=x86-64-v3",
+    "-lm"
+   ],
+   "level": "x86-64-v3"
+  }
+ ],
+ "fixtures": [
+  "fib.c",
+  "qsort.c",
+  "sieve.c",
+  "munchausen.c",
+  "packet_filter.c",
+  "nbody.c",
+  "spectral_norm.c",
+  "mandelbrot.c",
+  "horner.c",
+  "rk_implicit.c",
+  "h2o_rhf.c",
+  "h2o_vib.c",
+  "fannkuch.c",
+  "nqueens.c",
+  "sudoku.c",
+  "binary_trees.c",
+  "crypto.c",
+  "blake2b.c",
+  "adler32.c",
+  "crc32.c",
+  "compress.c",
+  "stb.c",
+  "sqlite.c",
+  "sqlite_bench.c",
+  "quickjs_bench.c"
+ ],
+ "results": [
+  {
+   "fixture": "fib.c",
+   "compiler": "badc",
+   "run_ms": 276.41,
+   "compile_ms": 9.1,
+   "binary_bytes": 18744,
+   "run_spread": 0.0014,
+   "runs": 3
+  },
+  {
+   "fixture": "fib.c",
+   "compiler": "badc -O",
+   "run_ms": 65.19,
+   "compile_ms": 11.5,
+   "binary_bytes": 18624,
+   "run_spread": 0.0014,
+   "runs": 3
+  },
+  {
+   "fixture": "fib.c",
+   "compiler": "tcc",
+   "run_ms": 261.5,
+   "compile_ms": 4.2,
+   "binary_bytes": 4538,
+   "run_spread": 0.0016,
+   "runs": 3
+  },
+  {
+   "fixture": "fib.c",
+   "compiler": "ccc -O2",
+   "run_ms": 325.91,
+   "compile_ms": 24.1,
+   "binary_bytes": 14672,
+   "run_spread": 0.0009,
+   "runs": 3
+  },
+  {
+   "fixture": "fib.c",
+   "compiler": "clang -O0",
+   "run_ms": 224.83,
+   "compile_ms": 65.1,
+   "binary_bytes": 16120,
+   "run_spread": 0.0045,
+   "runs": 3
+  },
+  {
+   "fixture": "fib.c",
+   "compiler": "clang -O2",
+   "run_ms": 118.99,
+   "compile_ms": 74.3,
+   "binary_bytes": 16136,
+   "run_spread": 0.0019,
+   "runs": 3
+  },
+  {
+   "fixture": "fib.c",
+   "compiler": "clang -O2 -march=x86-64-v3",
+   "run_ms": 119.03,
+   "compile_ms": 72.7,
+   "binary_bytes": 16136,
+   "run_spread": 0.0026,
+   "runs": 3
+  },
+  {
+   "fixture": "fib.c",
+   "compiler": "gcc -O0",
+   "run_ms": 229.6,
+   "compile_ms": 39.8,
+   "binary_bytes": 16152,
+   "run_spread": 0.0018,
+   "runs": 3
+  },
+  {
+   "fixture": "fib.c",
+   "compiler": "gcc -O2",
+   "run_ms": 63.05,
+   "compile_ms": 71.8,
+   "binary_bytes": 16160,
+   "run_spread": 0.0041,
+   "runs": 3
+  },
+  {
+   "fixture": "fib.c",
+   "compiler": "gcc -O2 -march=x86-64-v3",
+   "run_ms": 63.07,
+   "compile_ms": 73.0,
+   "binary_bytes": 16160,
+   "run_spread": 0.0037,
+   "runs": 3
+  },
+  {
+   "fixture": "qsort.c",
+   "compiler": "badc",
+   "run_ms": 281.5,
+   "compile_ms": 11.2,
+   "binary_bytes": 18808,
+   "run_spread": 0.0016,
+   "runs": 3
+  },
+  {
+   "fixture": "qsort.c",
+   "compiler": "badc -O",
+   "run_ms": 163.19,
+   "compile_ms": 14.3,
+   "binary_bytes": 18688,
+   "run_spread": 0.0018,
+   "runs": 3
+  },
+  {
+   "fixture": "qsort.c",
+   "compiler": "tcc",
+   "run_ms": 258.38,
+   "compile_ms": 5.2,
+   "binary_bytes": 5274,
+   "run_spread": 0.0008,
+   "runs": 3
+  },
+  {
+   "fixture": "qsort.c",
+   "compiler": "ccc -O2",
+   "run_ms": 255.89,
+   "compile_ms": 29.8,
+   "binary_bytes": 14688,
+   "run_spread": 0.0005,
+   "runs": 3
+  },
+  {
+   "fixture": "qsort.c",
+   "compiler": "clang -O0",
+   "run_ms": 283.04,
+   "compile_ms": 94.0,
+   "binary_bytes": 16216,
+   "run_spread": 0.001,
+   "runs": 3
+  },
+  {
+   "fixture": "qsort.c",
+   "compiler": "clang -O2",
+   "run_ms": 157.23,
+   "compile_ms": 89.6,
+   "binary_bytes": 16184,
+   "run_spread": 0.0014,
+   "runs": 3
+  },
+  {
+   "fixture": "qsort.c",
+   "compiler": "clang -O2 -march=x86-64-v3",
+   "run_ms": 156.7,
+   "compile_ms": 92.3,
+   "binary_bytes": 16184,
+   "run_spread": 0.0033,
+   "runs": 3
+  },
+  {
+   "fixture": "qsort.c",
+   "compiler": "gcc -O0",
+   "run_ms": 255.04,
+   "compile_ms": 46.7,
+   "binary_bytes": 16200,
+   "run_spread": 0.0021,
+   "runs": 3
+  },
+  {
+   "fixture": "qsort.c",
+   "compiler": "gcc -O2",
+   "run_ms": 156.5,
+   "compile_ms": 69.4,
+   "binary_bytes": 16208,
+   "run_spread": 0.0022,
+   "runs": 3
+  },
+  {
+   "fixture": "qsort.c",
+   "compiler": "gcc -O2 -march=x86-64-v3",
+   "run_ms": 156.39,
+   "compile_ms": 66.8,
+   "binary_bytes": 16208,
+   "run_spread": 0.0027,
+   "runs": 3
+  },
+  {
+   "fixture": "sieve.c",
+   "compiler": "badc",
+   "run_ms": 225.58,
+   "compile_ms": 9.2,
+   "binary_bytes": 18752,
+   "run_spread": 0.0165,
+   "runs": 3
+  },
+  {
+   "fixture": "sieve.c",
+   "compiler": "badc -O",
+   "run_ms": 93.09,
+   "compile_ms": 12.2,
+   "binary_bytes": 18632,
+   "run_spread": 0.1706,
+   "runs": 9
+  },
+  {
+   "fixture": "sieve.c",
+   "compiler": "tcc",
+   "run_ms": 219.92,
+   "compile_ms": 4.2,
+   "binary_bytes": 4650,
+   "run_spread": 0.0138,
+   "runs": 3
+  },
+  {
+   "fixture": "sieve.c",
+   "compiler": "ccc -O2",
+   "run_ms": 188.94,
+   "compile_ms": 52.2,
+   "binary_bytes": 14672,
+   "run_spread": 0.1735,
+   "runs": 9
+  },
+  {
+   "fixture": "sieve.c",
+   "compiler": "clang -O0",
+   "run_ms": 298.09,
+   "compile_ms": 66.4,
+   "binary_bytes": 16128,
+   "run_spread": 0.0805,
+   "runs": 9
+  },
+  {
+   "fixture": "sieve.c",
+   "compiler": "clang -O2",
+   "run_ms": 94.06,
+   "compile_ms": 79.2,
+   "binary_bytes": 16144,
+   "run_spread": 0.1446,
+   "runs": 9
+  },
+  {
+   "fixture": "sieve.c",
+   "compiler": "clang -O2 -march=x86-64-v3",
+   "run_ms": 88.54,
+   "compile_ms": 86.2,
+   "binary_bytes": 16144,
+   "run_spread": 0.028,
+   "runs": 3
+  },
+  {
+   "fixture": "sieve.c",
+   "compiler": "gcc -O0",
+   "run_ms": 204.44,
+   "compile_ms": 39.2,
+   "binary_bytes": 16160,
+   "run_spread": 0.089,
+   "runs": 9
+  },
+  {
+   "fixture": "sieve.c",
+   "compiler": "gcc -O2",
+   "run_ms": 84.34,
+   "compile_ms": 52.8,
+   "binary_bytes": 16168,
+   "run_spread": 0.1876,
+   "runs": 9
+  },
+  {
+   "fixture": "sieve.c",
+   "compiler": "gcc -O2 -march=x86-64-v3",
+   "run_ms": 95.43,
+   "compile_ms": 60.6,
+   "binary_bytes": 16168,
+   "run_spread": 0.2609,
+   "runs": 9
+  },
+  {
+   "fixture": "munchausen.c",
+   "compiler": "badc",
+   "run_ms": 1468.2,
+   "compile_ms": 11.9,
+   "binary_bytes": 18856,
+   "run_spread": 0.0008,
+   "runs": 3
+  },
+  {
+   "fixture": "munchausen.c",
+   "compiler": "badc -O",
+   "run_ms": 219.07,
+   "compile_ms": 16.0,
+   "binary_bytes": 18696,
+   "run_spread": 0.0027,
+   "runs": 3
+  },
+  {
+   "fixture": "munchausen.c",
+   "compiler": "tcc",
+   "run_ms": 818.99,
+   "compile_ms": 6.2,
+   "binary_bytes": 5090,
+   "run_spread": 0.0014,
+   "runs": 3
+  },
+  {
+   "fixture": "munchausen.c",
+   "compiler": "ccc -O2",
+   "run_ms": 643.78,
+   "compile_ms": 39.0,
+   "binary_bytes": 14704,
+   "run_spread": 0.001,
+   "runs": 3
+  },
+  {
+   "fixture": "munchausen.c",
+   "compiler": "clang -O0",
+   "run_ms": 884.43,
+   "compile_ms": 75.9,
+   "binary_bytes": 16240,
+   "run_spread": 0.0018,
+   "runs": 3
+  },
+  {
+   "fixture": "munchausen.c",
+   "compiler": "clang -O2",
+   "run_ms": 266.1,
+   "compile_ms": 86.9,
+   "binary_bytes": 16208,
+   "run_spread": 0.0032,
+   "runs": 3
+  },
+  {
+   "fixture": "munchausen.c",
+   "compiler": "clang -O2 -march=x86-64-v3",
+   "run_ms": 265.82,
+   "compile_ms": 90.5,
+   "binary_bytes": 16208,
+   "run_spread": 0.0042,
+   "runs": 3
+  },
+  {
+   "fixture": "munchausen.c",
+   "compiler": "gcc -O0",
+   "run_ms": 1242.98,
+   "compile_ms": 52.6,
+   "binary_bytes": 16272,
+   "run_spread": 0.0003,
+   "runs": 3
+  },
+  {
+   "fixture": "munchausen.c",
+   "compiler": "gcc -O2",
+   "run_ms": 243.57,
+   "compile_ms": 78.3,
+   "binary_bytes": 16272,
+   "run_spread": 0.0034,
+   "runs": 3
+  },
+  {
+   "fixture": "munchausen.c",
+   "compiler": "gcc -O2 -march=x86-64-v3",
+   "run_ms": 243.88,
+   "compile_ms": 70.7,
+   "binary_bytes": 16272,
+   "run_spread": 0.0019,
+   "runs": 3
+  },
+  {
+   "fixture": "packet_filter.c",
+   "compiler": "badc",
+   "run_ms": 526.09,
+   "compile_ms": 12.0,
+   "binary_bytes": 18984,
+   "run_spread": 0.0021,
+   "runs": 3
+  },
+  {
+   "fixture": "packet_filter.c",
+   "compiler": "badc -O",
+   "run_ms": 99.12,
+   "compile_ms": 22.3,
+   "binary_bytes": 18640,
+   "run_spread": 0.0014,
+   "runs": 3
+  },
+  {
+   "fixture": "packet_filter.c",
+   "compiler": "tcc",
+   "run_ms": 465.01,
+   "compile_ms": 4.5,
+   "binary_bytes": 6970,
+   "run_spread": 0.0066,
+   "runs": 3
+  },
+  {
+   "fixture": "packet_filter.c",
+   "compiler": "ccc -O2",
+   "run_ms": 435.86,
+   "compile_ms": 40.3,
+   "binary_bytes": 18768,
+   "run_spread": 0.0128,
+   "runs": 3
+  },
+  {
+   "fixture": "packet_filter.c",
+   "compiler": "clang -O0",
+   "run_ms": 517.78,
+   "compile_ms": 70.5,
+   "binary_bytes": 16352,
+   "run_spread": 0.0014,
+   "runs": 3
+  },
+  {
+   "fixture": "packet_filter.c",
+   "compiler": "clang -O2",
+   "run_ms": 75.41,
+   "compile_ms": 97.6,
+   "binary_bytes": 16096,
+   "run_spread": 0.091,
+   "runs": 9
+  },
+  {
+   "fixture": "packet_filter.c",
+   "compiler": "clang -O2 -march=x86-64-v3",
+   "run_ms": 74.84,
+   "compile_ms": 98.4,
+   "binary_bytes": 16096,
+   "run_spread": 0.0108,
+   "runs": 3
+  },
+  {
+   "fixture": "packet_filter.c",
+   "compiler": "gcc -O0",
+   "run_ms": 471.43,
+   "compile_ms": 46.7,
+   "binary_bytes": 16352,
+   "run_spread": 0.0033,
+   "runs": 3
+  },
+  {
+   "fixture": "packet_filter.c",
+   "compiler": "gcc -O2",
+   "run_ms": 84.1,
+   "compile_ms": 95.5,
+   "binary_bytes": 16136,
+   "run_spread": 0.0005,
+   "runs": 3
+  },
+  {
+   "fixture": "packet_filter.c",
+   "compiler": "gcc -O2 -march=x86-64-v3",
+   "run_ms": 84.24,
+   "compile_ms": 90.5,
+   "binary_bytes": 16136,
+   "run_spread": 0.0013,
+   "runs": 3
+  },
+  {
+   "fixture": "nbody.c",
+   "compiler": "badc",
+   "run_ms": 1128.95,
+   "compile_ms": 12.8,
+   "binary_bytes": 18856,
+   "run_spread": 0.0091,
+   "runs": 3
+  },
+  {
+   "fixture": "nbody.c",
+   "compiler": "badc -O",
+   "run_ms": 308.65,
+   "compile_ms": 18.8,
+   "binary_bytes": 18664,
+   "run_spread": 0.004,
+   "runs": 3
+  },
+  {
+   "fixture": "nbody.c",
+   "compiler": "tcc",
+   "run_ms": 1452.91,
+   "compile_ms": 6.4,
+   "binary_bytes": 7378,
+   "run_spread": 0.0005,
+   "runs": 3
+  },
+  {
+   "fixture": "nbody.c",
+   "compiler": "ccc -O2",
+   "run_ms": 3063.06,
+   "compile_ms": 35.2,
+   "binary_bytes": 19048,
+   "run_spread": 0.002,
+   "runs": 3
+  },
+  {
+   "fixture": "nbody.c",
+   "compiler": "clang -O0",
+   "run_ms": 1519.29,
+   "compile_ms": 77.1,
+   "binary_bytes": 16560,
+   "run_spread": 0.0008,
+   "runs": 3
+  },
+  {
+   "fixture": "nbody.c",
+   "compiler": "clang -O2",
+   "run_ms": 348.29,
+   "compile_ms": 116.7,
+   "binary_bytes": 16368,
+   "run_spread": 0.0023,
+   "runs": 3
+  },
+  {
+   "fixture": "nbody.c",
+   "compiler": "clang -O2 -march=x86-64-v3",
+   "run_ms": 313.11,
+   "compile_ms": 111.1,
+   "binary_bytes": 16368,
+   "run_spread": 0.0008,
+   "runs": 3
+  },
+  {
+   "fixture": "nbody.c",
+   "compiler": "gcc -O0",
+   "run_ms": 1731.74,
+   "compile_ms": 65.8,
+   "binary_bytes": 16560,
+   "run_spread": 0.0084,
+   "runs": 3
+  },
+  {
+   "fixture": "nbody.c",
+   "compiler": "gcc -O2",
+   "run_ms": 330.86,
+   "compile_ms": 174.2,
+   "binary_bytes": 16464,
+   "run_spread": 0.0485,
+   "runs": 9
+  },
+  {
+   "fixture": "nbody.c",
+   "compiler": "gcc -O2 -march=x86-64-v3",
+   "run_ms": 330.8,
+   "compile_ms": 85.1,
+   "binary_bytes": 16464,
+   "run_spread": 0.0005,
+   "runs": 3
+  },
+  {
+   "fixture": "spectral_norm.c",
+   "compiler": "badc",
+   "run_ms": 1046.42,
+   "compile_ms": 12.3,
+   "binary_bytes": 18968,
+   "run_spread": 0.0006,
+   "runs": 3
+  },
+  {
+   "fixture": "spectral_norm.c",
+   "compiler": "badc -O",
+   "run_ms": 230.74,
+   "compile_ms": 17.3,
+   "binary_bytes": 18720,
+   "run_spread": 0.0024,
+   "runs": 3
+  },
+  {
+   "fixture": "spectral_norm.c",
+   "compiler": "tcc",
+   "run_ms": 615.31,
+   "compile_ms": 6.3,
+   "binary_bytes": 6066,
+   "run_spread": 0.0023,
+   "runs": 3
+  },
+  {
+   "fixture": "spectral_norm.c",
+   "compiler": "ccc -O2",
+   "run_ms": 919.35,
+   "compile_ms": 33.8,
+   "binary_bytes": 14672,
+   "run_spread": 0.0032,
+   "runs": 3
+  },
+  {
+   "fixture": "spectral_norm.c",
+   "compiler": "clang -O0",
+   "run_ms": 623.34,
+   "compile_ms": 77.1,
+   "binary_bytes": 16392,
+   "run_spread": 0.0287,
+   "runs": 3
+  },
+  {
+   "fixture": "spectral_norm.c",
+   "compiler": "clang -O2",
+   "run_ms": 230.26,
+   "compile_ms": 111.5,
+   "binary_bytes": 16232,
+   "run_spread": 0.0003,
+   "runs": 3
+  },
+  {
+   "fixture": "spectral_norm.c",
+   "compiler": "clang -O2 -march=x86-64-v3",
+   "run_ms": 224.25,
+   "compile_ms": 121.2,
+   "binary_bytes": 16232,
+   "run_spread": 0.0012,
+   "runs": 3
+  },
+  {
+   "fixture": "spectral_norm.c",
+   "compiler": "gcc -O0",
+   "run_ms": 613.08,
+   "compile_ms": 54.7,
+   "binary_bytes": 16376,
+   "run_spread": 0.0111,
+   "runs": 3
+  },
+  {
+   "fixture": "spectral_norm.c",
+   "compiler": "gcc -O2",
+   "run_ms": 148.19,
+   "compile_ms": 119.6,
+   "binary_bytes": 16344,
+   "run_spread": 0.0003,
+   "runs": 3
+  },
+  {
+   "fixture": "spectral_norm.c",
+   "compiler": "gcc -O2 -march=x86-64-v3",
+   "run_ms": 148.19,
+   "compile_ms": 92.7,
+   "binary_bytes": 16344,
+   "run_spread": 0.0006,
+   "runs": 3
+  },
+  {
+   "fixture": "mandelbrot.c",
+   "compiler": "badc",
+   "run_ms": 835.76,
+   "compile_ms": 10.7,
+   "binary_bytes": 18856,
+   "run_spread": 0.002,
+   "runs": 3
+  },
+  {
+   "fixture": "mandelbrot.c",
+   "compiler": "badc -O",
+   "run_ms": 291.8,
+   "compile_ms": 16.6,
+   "binary_bytes": 18632,
+   "run_spread": 0.0016,
+   "runs": 3
+  },
+  {
+   "fixture": "mandelbrot.c",
+   "compiler": "tcc",
+   "run_ms": 884.02,
+   "compile_ms": 4.4,
+   "binary_bytes": 6178,
+   "run_spread": 0.0003,
+   "runs": 3
+  },
+  {
+   "fixture": "mandelbrot.c",
+   "compiler": "ccc -O2",
+   "run_ms": 1123.23,
+   "compile_ms": 28.0,
+   "binary_bytes": 14672,
+   "run_spread": 0.0028,
+   "runs": 3
+  },
+  {
+   "fixture": "mandelbrot.c",
+   "compiler": "clang -O0",
+   "run_ms": 888.05,
+   "compile_ms": 66.1,
+   "binary_bytes": 16232,
+   "run_spread": 0.0003,
+   "runs": 3
+  },
+  {
+   "fixture": "mandelbrot.c",
+   "compiler": "clang -O2",
+   "run_ms": 296.1,
+   "compile_ms": 88.4,
+   "binary_bytes": 16096,
+   "run_spread": 0.0021,
+   "runs": 3
+  },
+  {
+   "fixture": "mandelbrot.c",
+   "compiler": "clang -O2 -march=x86-64-v3",
+   "run_ms": 295.09,
+   "compile_ms": 92.4,
+   "binary_bytes": 16096,
+   "run_spread": 0.0011,
+   "runs": 3
+  },
+  {
+   "fixture": "mandelbrot.c",
+   "compiler": "gcc -O0",
+   "run_ms": 853.52,
+   "compile_ms": 44.2,
+   "binary_bytes": 16224,
+   "run_spread": 0.0001,
+   "runs": 3
+  },
+  {
+   "fixture": "mandelbrot.c",
+   "compiler": "gcc -O2",
+   "run_ms": 265.65,
+   "compile_ms": 87.8,
+   "binary_bytes": 16128,
+   "run_spread": 0.0008,
+   "runs": 3
+  },
+  {
+   "fixture": "mandelbrot.c",
+   "compiler": "gcc -O2 -march=x86-64-v3",
+   "run_ms": 265.56,
+   "compile_ms": 70.7,
+   "binary_bytes": 16128,
+   "run_spread": 0.0014,
+   "runs": 3
+  },
+  {
+   "fixture": "horner.c",
+   "compiler": "badc",
+   "run_ms": 1030.63,
+   "compile_ms": 13.0,
+   "binary_bytes": 18864,
+   "run_spread": 0.0012,
+   "runs": 3
+  },
+  {
+   "fixture": "horner.c",
+   "compiler": "badc -O",
+   "run_ms": 242.46,
+   "compile_ms": 21.8,
+   "binary_bytes": 18680,
+   "run_spread": 0.0048,
+   "runs": 3
+  },
+  {
+   "fixture": "horner.c",
+   "compiler": "tcc",
+   "run_ms": 1234.38,
+   "compile_ms": 6.2,
+   "binary_bytes": 6818,
+   "run_spread": 0.0022,
+   "runs": 3
+  },
+  {
+   "fixture": "horner.c",
+   "compiler": "ccc -O2",
+   "run_ms": 6899.95,
+   "compile_ms": 34.8,
+   "binary_bytes": 18792,
+   "run_spread": 0.0032,
+   "runs": 3
+  },
+  {
+   "fixture": "horner.c",
+   "compiler": "clang -O0",
+   "run_ms": 2740.15,
+   "compile_ms": 77.9,
+   "binary_bytes": 16256,
+   "run_spread": 0.0018,
+   "runs": 3
+  },
+  {
+   "fixture": "horner.c",
+   "compiler": "clang -O2",
+   "run_ms": 424.06,
+   "compile_ms": 93.0,
+   "binary_bytes": 16136,
+   "run_spread": 0.0056,
+   "runs": 3
+  },
+  {
+   "fixture": "horner.c",
+   "compiler": "clang -O2 -march=x86-64-v3",
+   "run_ms": 233.28,
+   "compile_ms": 95.5,
+   "binary_bytes": 16136,
+   "run_spread": 0.0042,
+   "runs": 3
+  },
+  {
+   "fixture": "horner.c",
+   "compiler": "gcc -O0",
+   "run_ms": 1130.19,
+   "compile_ms": 55.7,
+   "binary_bytes": 16248,
+   "run_spread": 0.0165,
+   "runs": 3
+  },
+  {
+   "fixture": "horner.c",
+   "compiler": "gcc -O2",
+   "run_ms": 349.92,
+   "compile_ms": 85.7,
+   "binary_bytes": 16272,
+   "run_spread": 0.0032,
+   "runs": 3
+  },
+  {
+   "fixture": "horner.c",
+   "compiler": "gcc -O2 -march=x86-64-v3",
+   "run_ms": 349.69,
+   "compile_ms": 77.2,
+   "binary_bytes": 16272,
+   "run_spread": 0.0057,
+   "runs": 3
+  },
+  {
+   "fixture": "rk_implicit.c",
+   "compiler": "badc",
+   "run_ms": 293.58,
+   "compile_ms": 14.3,
+   "binary_bytes": 23056,
+   "run_spread": 0.0072,
+   "runs": 3
+  },
+  {
+   "fixture": "rk_implicit.c",
+   "compiler": "badc -O",
+   "run_ms": 129.06,
+   "compile_ms": 29.9,
+   "binary_bytes": 22792,
+   "run_spread": 0.0012,
+   "runs": 3
+  },
+  {
+   "fixture": "rk_implicit.c",
+   "compiler": "tcc",
+   "run_ms": 393.53,
+   "compile_ms": 6.3,
+   "binary_bytes": 8890,
+   "run_spread": 0.0021,
+   "runs": 3
+  },
+  {
+   "fixture": "rk_implicit.c",
+   "compiler": "ccc -O2",
+   "run_ms": 660.71,
+   "compile_ms": 38.0,
+   "binary_bytes": 22888,
+   "run_spread": 0.0029,
+   "runs": 3
+  },
+  {
+   "fixture": "rk_implicit.c",
+   "compiler": "clang -O0",
+   "run_ms": 294.8,
+   "compile_ms": 77.5,
+   "binary_bytes": 16408,
+   "run_spread": 0.003,
+   "runs": 3
+  },
+  {
+   "fixture": "rk_implicit.c",
+   "compiler": "clang -O2",
+   "run_ms": 107.5,
+   "compile_ms": 118.6,
+   "binary_bytes": 16144,
+   "run_spread": 0.0283,
+   "runs": 3
+  },
+  {
+   "fixture": "rk_implicit.c",
+   "compiler": "clang -O2 -march=x86-64-v3",
+   "run_ms": 102.69,
+   "compile_ms": 113.6,
+   "binary_bytes": 16144,
+   "run_spread": 0.0003,
+   "runs": 3
+  },
+  {
+   "fixture": "rk_implicit.c",
+   "compiler": "gcc -O0",
+   "run_ms": 328.81,
+   "compile_ms": 59.5,
+   "binary_bytes": 16384,
+   "run_spread": 0.0039,
+   "runs": 3
+  },
+  {
+   "fixture": "rk_implicit.c",
+   "compiler": "gcc -O2",
+   "run_ms": 210.21,
+   "compile_ms": 100.6,
+   "binary_bytes": 16168,
+   "run_spread": 0.0009,
+   "runs": 3
+  },
+  {
+   "fixture": "rk_implicit.c",
+   "compiler": "gcc -O2 -march=x86-64-v3",
+   "run_ms": 210.18,
+   "compile_ms": 97.6,
+   "binary_bytes": 16168,
+   "run_spread": 0.0012,
+   "runs": 3
+  },
+  {
+   "fixture": "h2o_rhf.c",
+   "compiler": "badc",
+   "run_ms": 545.9,
+   "compile_ms": 29.7,
+   "binary_bytes": 40432,
+   "run_spread": 0.0062,
+   "runs": 3
+  },
+  {
+   "fixture": "h2o_rhf.c",
+   "compiler": "badc -O",
+   "run_ms": 248.28,
+   "compile_ms": 204.6,
+   "binary_bytes": 40064,
+   "run_spread": 0.0063,
+   "runs": 3
+  },
+  {
+   "fixture": "h2o_rhf.c",
+   "compiler": "tcc",
+   "run_ms": 605.51,
+   "compile_ms": 7.1,
+   "binary_bytes": 33258,
+   "run_spread": 0.0018,
+   "runs": 3
+  },
+  {
+   "fixture": "h2o_rhf.c",
+   "compiler": "ccc -O2",
+   "run_ms": 972.32,
+   "compile_ms": 88.1,
+   "binary_bytes": 63896,
+   "run_spread": 0.0017,
+   "runs": 3
+  },
+  {
+   "fixture": "h2o_rhf.c",
+   "compiler": "clang -O0",
+   "run_ms": 566.7,
+   "compile_ms": 100.4,
+   "binary_bytes": 38128,
+   "run_spread": 0.002,
+   "runs": 3
+  },
+  {
+   "fixture": "h2o_rhf.c",
+   "compiler": "clang -O2",
+   "run_ms": 223.89,
+   "compile_ms": 489.6,
+   "binary_bytes": 37184,
+   "run_spread": 0.003,
+   "runs": 3
+  },
+  {
+   "fixture": "h2o_rhf.c",
+   "compiler": "clang -O2 -march=x86-64-v3",
+   "run_ms": 216.25,
+   "compile_ms": 525.3,
+   "binary_bytes": 37184,
+   "run_spread": 0.0036,
+   "runs": 3
+  },
+  {
+   "fixture": "h2o_rhf.c",
+   "compiler": "gcc -O0",
+   "run_ms": 538.42,
+   "compile_ms": 110.7,
+   "binary_bytes": 37888,
+   "run_spread": 0.0038,
+   "runs": 3
+  },
+  {
+   "fixture": "h2o_rhf.c",
+   "compiler": "gcc -O2",
+   "run_ms": 193.16,
+   "compile_ms": 572.5,
+   "binary_bytes": 33488,
+   "run_spread": 0.0025,
+   "runs": 3
+  },
+  {
+   "fixture": "h2o_rhf.c",
+   "compiler": "gcc -O2 -march=x86-64-v3",
+   "run_ms": 193.11,
+   "compile_ms": 547.1,
+   "binary_bytes": 33488,
+   "run_spread": 0.0015,
+   "runs": 3
+  },
+  {
+   "fixture": "h2o_vib.c",
+   "compiler": "badc",
+   "run_ms": 526.23,
+   "compile_ms": 18.5,
+   "binary_bytes": 27520,
+   "run_spread": 0.014,
+   "runs": 3
+  },
+  {
+   "fixture": "h2o_vib.c",
+   "compiler": "badc -O",
+   "run_ms": 152.04,
+   "compile_ms": 51.0,
+   "binary_bytes": 23232,
+   "run_spread": 0.0443,
+   "runs": 9
+  },
+  {
+   "fixture": "h2o_vib.c",
+   "compiler": "tcc",
+   "run_ms": 628.74,
+   "compile_ms": 6.9,
+   "binary_bytes": 14186,
+   "run_spread": 0.0109,
+   "runs": 3
+  },
+  {
+   "fixture": "h2o_vib.c",
+   "compiler": "ccc -O2",
+   "run_ms": 660.95,
+   "compile_ms": 53.3,
+   "binary_bytes": 31096,
+   "run_spread": 0.0019,
+   "runs": 3
+  },
+  {
+   "fixture": "h2o_vib.c",
+   "compiler": "clang -O0",
+   "run_ms": 613.63,
+   "compile_ms": 85.7,
+   "binary_bytes": 20904,
+   "run_spread": 0.0021,
+   "runs": 3
+  },
+  {
+   "fixture": "h2o_vib.c",
+   "compiler": "clang -O2",
+   "run_ms": 108.64,
+   "compile_ms": 230.6,
+   "binary_bytes": 24856,
+   "run_spread": 0.0046,
+   "runs": 3
+  },
+  {
+   "fixture": "h2o_vib.c",
+   "compiler": "clang -O2 -march=x86-64-v3",
+   "run_ms": 118.22,
+   "compile_ms": 326.1,
+   "binary_bytes": 33048,
+   "run_spread": 0.0086,
+   "runs": 3
+  },
+  {
+   "fixture": "h2o_vib.c",
+   "compiler": "gcc -O0",
+   "run_ms": 616.78,
+   "compile_ms": 72.3,
+   "binary_bytes": 24960,
+   "run_spread": 0.0166,
+   "runs": 3
+  },
+  {
+   "fixture": "h2o_vib.c",
+   "compiler": "gcc -O2",
+   "run_ms": 100.55,
+   "compile_ms": 240.5,
+   "binary_bytes": 20816,
+   "run_spread": 0.0019,
+   "runs": 3
+  },
+  {
+   "fixture": "h2o_vib.c",
+   "compiler": "gcc -O2 -march=x86-64-v3",
+   "run_ms": 100.8,
+   "compile_ms": 234.6,
+   "binary_bytes": 20816,
+   "run_spread": 0.0035,
+   "runs": 3
+  },
+  {
+   "fixture": "fannkuch.c",
+   "compiler": "badc",
+   "run_ms": 474.2,
+   "compile_ms": 10.3,
+   "binary_bytes": 18752,
+   "run_spread": 0.0098,
+   "runs": 3
+  },
+  {
+   "fixture": "fannkuch.c",
+   "compiler": "badc -O",
+   "run_ms": 194.59,
+   "compile_ms": 18.0,
+   "binary_bytes": 18568,
+   "run_spread": 0.0026,
+   "runs": 3
+  },
+  {
+   "fixture": "fannkuch.c",
+   "compiler": "tcc",
+   "run_ms": 494.89,
+   "compile_ms": 4.3,
+   "binary_bytes": 5546,
+   "run_spread": 0.0005,
+   "runs": 3
+  },
+  {
+   "fixture": "fannkuch.c",
+   "compiler": "ccc -O2",
+   "run_ms": 577.12,
+   "compile_ms": 25.2,
+   "binary_bytes": 14672,
+   "run_spread": 0.0017,
+   "runs": 3
+  },
+  {
+   "fixture": "fannkuch.c",
+   "compiler": "clang -O0",
+   "run_ms": 626.02,
+   "compile_ms": 69.8,
+   "binary_bytes": 16128,
+   "run_spread": 0.003,
+   "runs": 3
+  },
+  {
+   "fixture": "fannkuch.c",
+   "compiler": "clang -O2",
+   "run_ms": 199.18,
+   "compile_ms": 106.7,
+   "binary_bytes": 16112,
+   "run_spread": 0.0086,
+   "runs": 3
+  },
+  {
+   "fixture": "fannkuch.c",
+   "compiler": "clang -O2 -march=x86-64-v3",
+   "run_ms": 199.12,
+   "compile_ms": 105.9,
+   "binary_bytes": 16112,
+   "run_spread": 0.0011,
+   "runs": 3
+  },
+  {
+   "fixture": "fannkuch.c",
+   "compiler": "gcc -O0",
+   "run_ms": 463.03,
+   "compile_ms": 41.2,
+   "binary_bytes": 16168,
+   "run_spread": 0.0016,
+   "runs": 3
+  },
+  {
+   "fixture": "fannkuch.c",
+   "compiler": "gcc -O2",
+   "run_ms": 219.3,
+   "compile_ms": 71.5,
+   "binary_bytes": 16216,
+   "run_spread": 0.0034,
+   "runs": 3
+  },
+  {
+   "fixture": "fannkuch.c",
+   "compiler": "gcc -O2 -march=x86-64-v3",
+   "run_ms": 219.34,
+   "compile_ms": 66.1,
+   "binary_bytes": 16216,
+   "run_spread": 0.0066,
+   "runs": 3
+  },
+  {
+   "fixture": "nqueens.c",
+   "compiler": "badc",
+   "run_ms": 389.15,
+   "compile_ms": 9.8,
+   "binary_bytes": 18784,
+   "run_spread": 0.0015,
+   "runs": 3
+  },
+  {
+   "fixture": "nqueens.c",
+   "compiler": "badc -O",
+   "run_ms": 209.49,
+   "compile_ms": 19.3,
+   "binary_bytes": 18664,
+   "run_spread": 0.0015,
+   "runs": 3
+  },
+  {
+   "fixture": "nqueens.c",
+   "compiler": "tcc",
+   "run_ms": 346.04,
+   "compile_ms": 4.2,
+   "binary_bytes": 5130,
+   "run_spread": 0.003,
+   "runs": 3
+  },
+  {
+   "fixture": "nqueens.c",
+   "compiler": "ccc -O2",
+   "run_ms": 376.48,
+   "compile_ms": 23.9,
+   "binary_bytes": 14672,
+   "run_spread": 0.0012,
+   "runs": 3
+  },
+  {
+   "fixture": "nqueens.c",
+   "compiler": "clang -O0",
+   "run_ms": 468.55,
+   "compile_ms": 66.5,
+   "binary_bytes": 16160,
+   "run_spread": 0.0004,
+   "runs": 3
+  },
+  {
+   "fixture": "nqueens.c",
+   "compiler": "clang -O2",
+   "run_ms": 224.53,
+   "compile_ms": 80.3,
+   "binary_bytes": 16088,
+   "run_spread": 0.0038,
+   "runs": 3
+  },
+  {
+   "fixture": "nqueens.c",
+   "compiler": "clang -O2 -march=x86-64-v3",
+   "run_ms": 224.73,
+   "compile_ms": 80.1,
+   "binary_bytes": 16088,
+   "run_spread": 0.008,
+   "runs": 3
+  },
+  {
+   "fixture": "nqueens.c",
+   "compiler": "gcc -O0",
+   "run_ms": 466.66,
+   "compile_ms": 40.1,
+   "binary_bytes": 16152,
+   "run_spread": 0.0054,
+   "runs": 3
+  },
+  {
+   "fixture": "nqueens.c",
+   "compiler": "gcc -O2",
+   "run_ms": 225.23,
+   "compile_ms": 57.2,
+   "binary_bytes": 16160,
+   "run_spread": 0.0006,
+   "runs": 3
+  },
+  {
+   "fixture": "nqueens.c",
+   "compiler": "gcc -O2 -march=x86-64-v3",
+   "run_ms": 225.05,
+   "compile_ms": 57.0,
+   "binary_bytes": 16160,
+   "run_spread": 0.0046,
+   "runs": 3
+  },
+  {
+   "fixture": "sudoku.c",
+   "compiler": "badc",
+   "run_ms": 450.12,
+   "compile_ms": 13.1,
+   "binary_bytes": 23272,
+   "run_spread": 0.0059,
+   "runs": 3
+  },
+  {
+   "fixture": "sudoku.c",
+   "compiler": "badc -O",
+   "run_ms": 195.52,
+   "compile_ms": 26.9,
+   "binary_bytes": 18992,
+   "run_spread": 0.0169,
+   "runs": 3
+  },
+  {
+   "fixture": "sudoku.c",
+   "compiler": "tcc",
+   "run_ms": 502.83,
+   "compile_ms": 4.7,
+   "binary_bytes": 9138,
+   "run_spread": 0.0011,
+   "runs": 3
+  },
+  {
+   "fixture": "sudoku.c",
+   "compiler": "ccc -O2",
+   "run_ms": 835.61,
+   "compile_ms": 32.0,
+   "binary_bytes": 18888,
+   "run_spread": 0.009,
+   "runs": 3
+  },
+  {
+   "fixture": "sudoku.c",
+   "compiler": "clang -O0",
+   "run_ms": 455.23,
+   "compile_ms": 73.3,
+   "binary_bytes": 16656,
+   "run_spread": 0.0032,
+   "runs": 3
+  },
+  {
+   "fixture": "sudoku.c",
+   "compiler": "clang -O2",
+   "run_ms": 232.17,
+   "compile_ms": 144.7,
+   "binary_bytes": 16520,
+   "run_spread": 0.006,
+   "runs": 3
+  },
+  {
+   "fixture": "sudoku.c",
+   "compiler": "clang -O2 -march=x86-64-v3",
+   "run_ms": 216.95,
+   "compile_ms": 175.7,
+   "binary_bytes": 16464,
+   "run_spread": 0.0023,
+   "runs": 3
+  },
+  {
+   "fixture": "sudoku.c",
+   "compiler": "gcc -O0",
+   "run_ms": 447.01,
+   "compile_ms": 51.6,
+   "binary_bytes": 16664,
+   "run_spread": 0.0024,
+   "runs": 3
+  },
+  {
+   "fixture": "sudoku.c",
+   "compiler": "gcc -O2",
+   "run_ms": 239.12,
+   "compile_ms": 142.4,
+   "binary_bytes": 16448,
+   "run_spread": 0.0057,
+   "runs": 3
+  },
+  {
+   "fixture": "sudoku.c",
+   "compiler": "gcc -O2 -march=x86-64-v3",
+   "run_ms": 239.56,
+   "compile_ms": 121.1,
+   "binary_bytes": 16448,
+   "run_spread": 0.0052,
+   "runs": 3
+  },
+  {
+   "fixture": "binary_trees.c",
+   "compiler": "badc",
+   "run_ms": 468.01,
+   "compile_ms": 11.3,
+   "binary_bytes": 18920,
+   "run_spread": 0.0147,
+   "runs": 3
+  },
+  {
+   "fixture": "binary_trees.c",
+   "compiler": "badc -O",
+   "run_ms": 394.16,
+   "compile_ms": 15.9,
+   "binary_bytes": 18760,
+   "run_spread": 0.0059,
+   "runs": 3
+  },
+  {
+   "fixture": "binary_trees.c",
+   "compiler": "tcc",
+   "run_ms": 481.71,
+   "compile_ms": 5.0,
+   "binary_bytes": 5714,
+   "run_spread": 0.012,
+   "runs": 3
+  },
+  {
+   "fixture": "binary_trees.c",
+   "compiler": "ccc -O2",
+   "run_ms": 471.24,
+   "compile_ms": 80.9,
+   "binary_bytes": 31080,
+   "run_spread": 0.0115,
+   "runs": 3
+  },
+  {
+   "fixture": "binary_trees.c",
+   "compiler": "clang -O0",
+   "run_ms": 477.95,
+   "compile_ms": 71.4,
+   "binary_bytes": 16384,
+   "run_spread": 0.0196,
+   "runs": 3
+  },
+  {
+   "fixture": "binary_trees.c",
+   "compiler": "clang -O2",
+   "run_ms": 419.74,
+   "compile_ms": 92.6,
+   "binary_bytes": 16360,
+   "run_spread": 0.0112,
+   "runs": 3
+  },
+  {
+   "fixture": "binary_trees.c",
+   "compiler": "clang -O2 -march=x86-64-v3",
+   "run_ms": 415.39,
+   "compile_ms": 93.2,
+   "binary_bytes": 16360,
+   "run_spread": 0.0062,
+   "runs": 3
+  },
+  {
+   "fixture": "binary_trees.c",
+   "compiler": "gcc -O0",
+   "run_ms": 481.41,
+   "compile_ms": 45.1,
+   "binary_bytes": 16392,
+   "run_spread": 0.0111,
+   "runs": 3
+  },
+  {
+   "fixture": "binary_trees.c",
+   "compiler": "gcc -O2",
+   "run_ms": 398.9,
+   "compile_ms": 120.6,
+   "binary_bytes": 20464,
+   "run_spread": 0.0108,
+   "runs": 3
+  },
+  {
+   "fixture": "binary_trees.c",
+   "compiler": "gcc -O2 -march=x86-64-v3",
+   "run_ms": 398.28,
+   "compile_ms": 123.0,
+   "binary_bytes": 20464,
+   "run_spread": 0.0066,
+   "runs": 3
+  },
+  {
+   "fixture": "crypto.c",
+   "compiler": "badc",
+   "run_ms": 2674.35,
+   "compile_ms": 26.2,
+   "binary_bytes": 42248,
+   "run_spread": 0.0039,
+   "runs": 3
+  },
+  {
+   "fixture": "crypto.c",
+   "compiler": "badc -O",
+   "run_ms": 160.54,
+   "compile_ms": 105.0,
+   "binary_bytes": 49536,
+   "run_spread": 0.005,
+   "runs": 3
+  },
+  {
+   "fixture": "crypto.c",
+   "compiler": "tcc",
+   "run_ms": 2802.43,
+   "compile_ms": 5.5,
+   "binary_bytes": 29130,
+   "run_spread": 0.0076,
+   "runs": 3
+  },
+  {
+   "fixture": "crypto.c",
+   "compiler": "ccc -O2",
+   "run_ms": 2585.18,
+   "compile_ms": 69.3,
+   "binary_bytes": 43344,
+   "run_spread": 0.0031,
+   "runs": 3
+  },
+  {
+   "fixture": "crypto.c",
+   "compiler": "clang -O0",
+   "run_ms": 2595.16,
+   "compile_ms": 92.3,
+   "binary_bytes": 35512,
+   "run_spread": 0.0014,
+   "runs": 3
+  },
+  {
+   "fixture": "crypto.c",
+   "compiler": "clang -O2",
+   "run_ms": 179.59,
+   "compile_ms": 521.8,
+   "binary_bytes": 55136,
+   "run_spread": 0.015,
+   "runs": 3
+  },
+  {
+   "fixture": "crypto.c",
+   "compiler": "clang -O2 -march=x86-64-v3",
+   "run_ms": 163.24,
+   "compile_ms": 530.0,
+   "binary_bytes": 51040,
+   "run_spread": 0.0176,
+   "runs": 3
+  },
+  {
+   "fixture": "crypto.c",
+   "compiler": "gcc -O0",
+   "run_ms": 2305.46,
+   "compile_ms": 103.9,
+   "binary_bytes": 39608,
+   "run_spread": 0.0026,
+   "runs": 3
+  },
+  {
+   "fixture": "crypto.c",
+   "compiler": "gcc -O2",
+   "run_ms": 518.65,
+   "compile_ms": 496.7,
+   "binary_bytes": 38920,
+   "run_spread": 0.0206,
+   "runs": 3
+  },
+  {
+   "fixture": "crypto.c",
+   "compiler": "gcc -O2 -march=x86-64-v3",
+   "run_ms": 515.1,
+   "compile_ms": 469.8,
+   "binary_bytes": 38920,
+   "run_spread": 0.0066,
+   "runs": 3
+  },
+  {
+   "fixture": "blake2b.c",
+   "compiler": "badc",
+   "run_ms": 3710.87,
+   "compile_ms": 57.6,
+   "binary_bytes": 27224,
+   "run_spread": 0.0001,
+   "runs": 3
+  },
+  {
+   "fixture": "blake2b.c",
+   "compiler": "badc -O",
+   "run_ms": 266.29,
+   "compile_ms": 79.5,
+   "binary_bytes": 22952,
+   "run_spread": 0.0021,
+   "runs": 3
+  },
+  {
+   "fixture": "blake2b.c",
+   "compiler": "clang -O0",
+   "run_ms": 7196.46,
+   "compile_ms": 1244.0,
+   "binary_bytes": 28792,
+   "run_spread": 0.0038,
+   "runs": 3
+  },
+  {
+   "fixture": "blake2b.c",
+   "compiler": "clang -O2",
+   "run_ms": 259.63,
+   "compile_ms": 500.4,
+   "binary_bytes": 16352,
+   "run_spread": 0.0006,
+   "runs": 3
+  },
+  {
+   "fixture": "blake2b.c",
+   "compiler": "clang -O2 -march=x86-64-v3",
+   "run_ms": 248.11,
+   "compile_ms": 507.2,
+   "binary_bytes": 16304,
+   "run_spread": 0.0019,
+   "runs": 3
+  },
+  {
+   "fixture": "blake2b.c",
+   "compiler": "gcc -O0",
+   "run_ms": 3215.66,
+   "compile_ms": 389.8,
+   "binary_bytes": 24664,
+   "run_spread": 0.0009,
+   "runs": 3
+  },
+  {
+   "fixture": "blake2b.c",
+   "compiler": "gcc -O2",
+   "run_ms": 272.97,
+   "compile_ms": 472.3,
+   "binary_bytes": 16400,
+   "run_spread": 0.0517,
+   "runs": 9
+  },
+  {
+   "fixture": "blake2b.c",
+   "compiler": "gcc -O2 -march=x86-64-v3",
+   "run_ms": 273.25,
+   "compile_ms": 476.3,
+   "binary_bytes": 16400,
+   "run_spread": 0.0017,
+   "runs": 3
+  },
+  {
+   "fixture": "adler32.c",
+   "compiler": "badc",
+   "run_ms": 928.85,
+   "compile_ms": 51.1,
+   "binary_bytes": 18896,
+   "run_spread": 0.0021,
+   "runs": 3
+  },
+  {
+   "fixture": "adler32.c",
+   "compiler": "badc -O",
+   "run_ms": 53.19,
+   "compile_ms": 63.3,
+   "binary_bytes": 18664,
+   "run_spread": 0.0041,
+   "runs": 3
+  },
+  {
+   "fixture": "adler32.c",
+   "compiler": "clang -O0",
+   "run_ms": 5223.02,
+   "compile_ms": 440.3,
+   "binary_bytes": 20320,
+   "run_spread": 0.0044,
+   "runs": 3
+  },
+  {
+   "fixture": "adler32.c",
+   "compiler": "clang -O2",
+   "run_ms": 44.17,
+   "compile_ms": 484.6,
+   "binary_bytes": 16176,
+   "run_spread": 0.0179,
+   "runs": 3
+  },
+  {
+   "fixture": "adler32.c",
+   "compiler": "clang -O2 -march=x86-64-v3",
+   "run_ms": 44.25,
+   "compile_ms": 507.3,
+   "binary_bytes": 16136,
+   "run_spread": 0.0025,
+   "runs": 3
+  },
+  {
+   "fixture": "adler32.c",
+   "compiler": "gcc -O0",
+   "run_ms": 598.92,
+   "compile_ms": 337.2,
+   "binary_bytes": 20360,
+   "run_spread": 0.0026,
+   "runs": 3
+  },
+  {
+   "fixture": "adler32.c",
+   "compiler": "gcc -O2",
+   "run_ms": 45.81,
+   "compile_ms": 429.2,
+   "binary_bytes": 16200,
+   "run_spread": 0.0048,
+   "runs": 3
+  },
+  {
+   "fixture": "adler32.c",
+   "compiler": "gcc -O2 -march=x86-64-v3",
+   "run_ms": 45.68,
+   "compile_ms": 431.2,
+   "binary_bytes": 16200,
+   "run_spread": 0.0059,
+   "runs": 3
+  },
+  {
+   "fixture": "crc32.c",
+   "compiler": "badc",
+   "run_ms": 707.98,
+   "compile_ms": 53.1,
+   "binary_bytes": 23120,
+   "run_spread": 0.0177,
+   "runs": 3
+  },
+  {
+   "fixture": "crc32.c",
+   "compiler": "badc -O",
+   "run_ms": 167.7,
+   "compile_ms": 61.9,
+   "binary_bytes": 18776,
+   "run_spread": 0.0031,
+   "runs": 3
+  },
+  {
+   "fixture": "crc32.c",
+   "compiler": "clang -O0",
+   "run_ms": 484.73,
+   "compile_ms": 434.7,
+   "binary_bytes": 16392,
+   "run_spread": 0.0013,
+   "runs": 3
+  },
+  {
+   "fixture": "crc32.c",
+   "compiler": "clang -O2",
+   "run_ms": 167.79,
+   "compile_ms": 475.2,
+   "binary_bytes": 16192,
+   "run_spread": 0.0041,
+   "runs": 3
+  },
+  {
+   "fixture": "crc32.c",
+   "compiler": "clang -O2 -march=x86-64-v3",
+   "run_ms": 167.57,
+   "compile_ms": 479.6,
+   "binary_bytes": 16192,
+   "run_spread": 0.0009,
+   "runs": 3
+  },
+  {
+   "fixture": "crc32.c",
+   "compiler": "gcc -O0",
+   "run_ms": 486.73,
+   "compile_ms": 336.9,
+   "binary_bytes": 16432,
+   "run_spread": 0.0059,
+   "runs": 3
+  },
+  {
+   "fixture": "crc32.c",
+   "compiler": "gcc -O2",
+   "run_ms": 170.18,
+   "compile_ms": 455.4,
+   "binary_bytes": 16224,
+   "run_spread": 0.0032,
+   "runs": 3
+  },
+  {
+   "fixture": "crc32.c",
+   "compiler": "gcc -O2 -march=x86-64-v3",
+   "run_ms": 167.64,
+   "compile_ms": 437.0,
+   "binary_bytes": 16224,
+   "run_spread": 0.0026,
+   "runs": 3
+  },
+  {
+   "fixture": "compress.c",
+   "compiler": "badc",
+   "run_ms": 845.07,
+   "compile_ms": 62.1,
+   "binary_bytes": 76160,
+   "run_spread": 0.0048,
+   "runs": 3
+  },
+  {
+   "fixture": "compress.c",
+   "compiler": "badc -O",
+   "run_ms": 313.4,
+   "compile_ms": 257.6,
+   "binary_bytes": 54800,
+   "run_spread": 0.006,
+   "runs": 3
+  },
+  {
+   "fixture": "compress.c",
+   "compiler": "tcc",
+   "run_ms": 1047.27,
+   "compile_ms": 9.5,
+   "binary_bytes": 66778,
+   "run_spread": 0.0057,
+   "runs": 3
+  },
+  {
+   "fixture": "compress.c",
+   "compiler": "ccc -O2",
+   "run_ms": 1747.6,
+   "compile_ms": 268.2,
+   "binary_bytes": 260656,
+   "run_spread": 0.0093,
+   "runs": 3
+  },
+  {
+   "fixture": "compress.c",
+   "compiler": "clang -O0",
+   "run_ms": 1050.86,
+   "compile_ms": 142.4,
+   "binary_bytes": 69360,
+   "run_spread": 0.0055,
+   "runs": 3
+  },
+  {
+   "fixture": "compress.c",
+   "compiler": "clang -O2",
+   "run_ms": 289.92,
+   "compile_ms": 757.1,
+   "binary_bytes": 52384,
+   "run_spread": 0.0055,
+   "runs": 3
+  },
+  {
+   "fixture": "compress.c",
+   "compiler": "clang -O2 -march=x86-64-v3",
+   "run_ms": 279.88,
+   "compile_ms": 776.4,
+   "binary_bytes": 56480,
+   "run_spread": 0.0033,
+   "runs": 3
+  },
+  {
+   "fixture": "compress.c",
+   "compiler": "gcc -O0",
+   "run_ms": 982.3,
+   "compile_ms": 186.7,
+   "binary_bytes": 69536,
+   "run_spread": 0.0075,
+   "runs": 3
+  },
+  {
+   "fixture": "compress.c",
+   "compiler": "gcc -O2",
+   "run_ms": 303.09,
+   "compile_ms": 982.2,
+   "binary_bytes": 52280,
+   "run_spread": 0.0092,
+   "runs": 3
+  },
+  {
+   "fixture": "compress.c",
+   "compiler": "gcc -O2 -march=x86-64-v3",
+   "run_ms": 296.39,
+   "compile_ms": 990.6,
+   "binary_bytes": 52280,
+   "run_spread": 0.0272,
+   "runs": 3
+  },
+  {
+   "fixture": "stb.c",
+   "compiler": "badc",
+   "run_ms": 266.64,
+   "compile_ms": 15.8,
+   "binary_bytes": 23408,
+   "run_spread": 0.0021,
+   "runs": 3
+  },
+  {
+   "fixture": "stb.c",
+   "compiler": "badc -O",
+   "run_ms": 47.37,
+   "compile_ms": 23.3,
+   "binary_bytes": 23160,
+   "run_spread": 0.0011,
+   "runs": 3
+  },
+  {
+   "fixture": "stb.c",
+   "compiler": "tcc",
+   "run_ms": 267.22,
+   "compile_ms": 6.7,
+   "binary_bytes": 11426,
+   "run_spread": 0.0089,
+   "runs": 3
+  },
+  {
+   "fixture": "stb.c",
+   "compiler": "ccc -O2",
+   "run_ms": 633.67,
+   "compile_ms": 45.5,
+   "binary_bytes": 24080,
+   "run_spread": 0.0081,
+   "runs": 3
+  },
+  {
+   "fixture": "stb.c",
+   "compiler": "clang -O0",
+   "run_ms": 244.21,
+   "compile_ms": 85.1,
+   "binary_bytes": 22016,
+   "run_spread": 0.0015,
+   "runs": 3
+  },
+  {
+   "fixture": "stb.c",
+   "compiler": "clang -O2",
+   "run_ms": 55.11,
+   "compile_ms": 115.6,
+   "binary_bytes": 16544,
+   "run_spread": 0.0143,
+   "runs": 3
+  },
+  {
+   "fixture": "stb.c",
+   "compiler": "clang -O2 -march=x86-64-v3",
+   "run_ms": 47.23,
+   "compile_ms": 114.3,
+   "binary_bytes": 16544,
+   "run_spread": 0.0278,
+   "runs": 3
+  },
+  {
+   "fixture": "stb.c",
+   "compiler": "gcc -O0",
+   "run_ms": 259.01,
+   "compile_ms": 63.0,
+   "binary_bytes": 22016,
+   "run_spread": 0.0047,
+   "runs": 3
+  },
+  {
+   "fixture": "stb.c",
+   "compiler": "gcc -O2",
+   "run_ms": 41.83,
+   "compile_ms": 118.1,
+   "binary_bytes": 16768,
+   "run_spread": 0.0276,
+   "runs": 3
+  },
+  {
+   "fixture": "stb.c",
+   "compiler": "gcc -O2 -march=x86-64-v3",
+   "run_ms": 41.87,
+   "compile_ms": 113.3,
+   "binary_bytes": 16768,
+   "run_spread": 0.0396,
+   "runs": 9
+  },
+  {
+   "fixture": "sqlite.c",
+   "compiler": "badc",
+   "run_ms": 31.29,
+   "compile_ms": 1345.9,
+   "binary_bytes": 1448432,
+   "run_spread": 0.0055,
+   "runs": 3
+  },
+  {
+   "fixture": "sqlite.c",
+   "compiler": "badc -O",
+   "run_ms": 11.09,
+   "compile_ms": 7828.6,
+   "binary_bytes": 1418368,
+   "run_spread": 0.0738,
+   "runs": 9
+  },
+  {
+   "fixture": "sqlite.c",
+   "compiler": "tcc",
+   "run_ms": 31.58,
+   "compile_ms": 98.8,
+   "binary_bytes": 1409170,
+   "run_spread": 0.0598,
+   "runs": 9
+  },
+  {
+   "fixture": "sqlite.c",
+   "compiler": "ccc -O2",
+   "run_ms": 116.06,
+   "compile_ms": 10059.7,
+   "binary_bytes": 3263248,
+   "run_spread": 0.0171,
+   "runs": 3
+  },
+  {
+   "fixture": "sqlite.c",
+   "compiler": "clang -O0",
+   "run_ms": 32.69,
+   "compile_ms": 1896.4,
+   "binary_bytes": 1252616,
+   "run_spread": 0.0206,
+   "runs": 3
+  },
+  {
+   "fixture": "sqlite.c",
+   "compiler": "clang -O2",
+   "run_ms": 9.96,
+   "compile_ms": 21498.6,
+   "binary_bytes": 1280328,
+   "run_spread": 0.0253,
+   "runs": 3
+  },
+  {
+   "fixture": "sqlite.c",
+   "compiler": "clang -O2 -march=x86-64-v3",
+   "run_ms": 9.03,
+   "compile_ms": 22102.4,
+   "binary_bytes": 1325384,
+   "run_spread": 0.0056,
+   "runs": 3
+  },
+  {
+   "fixture": "sqlite.c",
+   "compiler": "gcc -O0",
+   "run_ms": 47.62,
+   "compile_ms": 3862.9,
+   "binary_bytes": 1365616,
+   "run_spread": 0.0433,
+   "runs": 9
+  },
+  {
+   "fixture": "sqlite.c",
+   "compiler": "gcc -O2",
+   "run_ms": 9.2,
+   "compile_ms": 25895.1,
+   "binary_bytes": 1204768,
+   "run_spread": 0.0608,
+   "runs": 9
+  },
+  {
+   "fixture": "sqlite.c",
+   "compiler": "gcc -O2 -march=x86-64-v3",
+   "run_ms": 9.33,
+   "compile_ms": 25932.2,
+   "binary_bytes": 1204768,
+   "run_spread": 0.0174,
+   "runs": 3
+  },
+  {
+   "fixture": "sqlite_bench.c",
+   "compiler": "badc",
+   "run_ms": 1115.26,
+   "compile_ms": 1354.2,
+   "binary_bytes": 1452632,
+   "run_spread": 0.0092,
+   "runs": 3
+  },
+  {
+   "fixture": "sqlite_bench.c",
+   "compiler": "badc -O",
+   "run_ms": 408.86,
+   "compile_ms": 8110.9,
+   "binary_bytes": 1422536,
+   "run_spread": 0.0024,
+   "runs": 3
+  },
+  {
+   "fixture": "sqlite_bench.c",
+   "compiler": "tcc",
+   "run_ms": 1106.3,
+   "compile_ms": 94.5,
+   "binary_bytes": 1411668,
+   "run_spread": 0.0019,
+   "runs": 3
+  },
+  {
+   "fixture": "sqlite_bench.c",
+   "compiler": "ccc -O2",
+   "run_ms": 4622.78,
+   "compile_ms": 10078.1,
+   "binary_bytes": 3267368,
+   "run_spread": 0.0037,
+   "runs": 3
+  },
+  {
+   "fixture": "sqlite_bench.c",
+   "compiler": "clang -O0",
+   "run_ms": 1158.35,
+   "compile_ms": 1798.0,
+   "binary_bytes": 1252768,
+   "run_spread": 0.0188,
+   "runs": 3
+  },
+  {
+   "fixture": "sqlite_bench.c",
+   "compiler": "clang -O2",
+   "run_ms": 379.56,
+   "compile_ms": 21352.7,
+   "binary_bytes": 1284480,
+   "run_spread": 0.0195,
+   "runs": 3
+  },
+  {
+   "fixture": "sqlite_bench.c",
+   "compiler": "clang -O2 -march=x86-64-v3",
+   "run_ms": 370.58,
+   "compile_ms": 21560.3,
+   "binary_bytes": 1329536,
+   "run_spread": 0.0049,
+   "runs": 3
+  },
+  {
+   "fixture": "sqlite_bench.c",
+   "compiler": "gcc -O0",
+   "run_ms": 1571.45,
+   "compile_ms": 3864.1,
+   "binary_bytes": 1365752,
+   "run_spread": 0.0019,
+   "runs": 3
+  },
+  {
+   "fixture": "sqlite_bench.c",
+   "compiler": "gcc -O2",
+   "run_ms": 378.32,
+   "compile_ms": 25678.9,
+   "binary_bytes": 1204904,
+   "run_spread": 0.0064,
+   "runs": 3
+  },
+  {
+   "fixture": "sqlite_bench.c",
+   "compiler": "gcc -O2 -march=x86-64-v3",
+   "run_ms": 378.91,
+   "compile_ms": 25428.2,
+   "binary_bytes": 1204904,
+   "run_spread": 0.0094,
+   "runs": 3
+  },
+  {
+   "fixture": "quickjs_bench.c",
+   "compiler": "badc",
+   "run_ms": 490.87,
+   "compile_ms": 1080.4,
+   "binary_bytes": 1428032,
+   "run_spread": 0.0042,
+   "runs": 3
+  },
+  {
+   "fixture": "quickjs_bench.c",
+   "compiler": "badc -O",
+   "run_ms": 101.29,
+   "compile_ms": 5244.8,
+   "binary_bytes": 1235736,
+   "run_spread": 0.0081,
+   "runs": 3
+  },
+  {
+   "fixture": "quickjs_bench.c",
+   "compiler": "ccc -O2",
+   "run_ms": 1844.92,
+   "compile_ms": 8683.9,
+   "binary_bytes": 3060336,
+   "run_spread": 0.0021,
+   "runs": 3
+  },
+  {
+   "fixture": "quickjs_bench.c",
+   "compiler": "clang -O0",
+   "run_ms": 440.43,
+   "compile_ms": 2178.5,
+   "binary_bytes": 1300896,
+   "run_spread": 0.0062,
+   "runs": 3
+  },
+  {
+   "fixture": "quickjs_bench.c",
+   "compiler": "clang -O2",
+   "run_ms": 85.12,
+   "compile_ms": 19637.2,
+   "binary_bytes": 1166720,
+   "run_spread": 0.0446,
+   "runs": 9
+  },
+  {
+   "fixture": "quickjs_bench.c",
+   "compiler": "clang -O2 -march=x86-64-v3",
+   "run_ms": 84.09,
+   "compile_ms": 19770.4,
+   "binary_bytes": 1187136,
+   "run_spread": 0.0107,
+   "runs": 3
+  },
+  {
+   "fixture": "quickjs_bench.c",
+   "compiler": "gcc -O0",
+   "run_ms": 407.39,
+   "compile_ms": 3544.1,
+   "binary_bytes": 1333488,
+   "run_spread": 0.0079,
+   "runs": 3
+  },
+  {
+   "fixture": "quickjs_bench.c",
+   "compiler": "gcc -O2",
+   "run_ms": 98.85,
+   "compile_ms": 22401.9,
+   "binary_bytes": 1144288,
+   "run_spread": 0.0264,
+   "runs": 3
+  },
+  {
+   "fixture": "quickjs_bench.c",
+   "compiler": "gcc -O2 -march=x86-64-v3",
+   "run_ms": 99.55,
+   "compile_ms": 22558.3,
+   "binary_bytes": 1144288,
+   "run_spread": 0.024,
+   "runs": 3
+  }
+ ],
+ "provenance": {
+  "source": "measured",
+  "run_id": "48319063341",
+  "url": "https://github.com/kromych/badc/actions/runs/48319063341"
+ },
+ "benches": [
+  {
+   "suite": "cpython",
+   "name": "microbench",
+   "compiler": "badc",
+   "run_ms": 4090.406
+  },
+  {
+   "suite": "cpython",
+   "name": "microbench",
+   "compiler": "badc -O",
+   "run_ms": 220.215
+  },
+  {
+   "suite": "cpython",
+   "name": "microbench",
+   "compiler": "clang -O0",
+   "run_ms": 4288.543
+  },
+  {
+   "suite": "cpython",
+   "name": "microbench",
+   "compiler": "clang -O2",
+   "run_ms": 207.176
+  }
+ ]
+}
