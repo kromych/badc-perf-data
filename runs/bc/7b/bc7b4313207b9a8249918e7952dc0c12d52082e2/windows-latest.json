@@ -1,0 +1,1196 @@
+{
+ "schema": 3,
+ "taken": "2026-12-09T03:33:37Z",
+ "commit": {
+  "sha": "bc7b4313207b9a8249918e7952dc0c12d52082e2",
+  "branch": "debt/release-0.5.3"
+ },
+ "machine": {
+  "system": "Windows",
+  "release": "2025Server",
+  "arch": "AMD64",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "runner": "windows-latest",
+  "pinned_cpu": 3,
+  "clock": "CPU 3 runs each binary at high priority; not held: Windows exposes no governor"
+ },
+ "runs_per_fixture": 3,
+ "compilers": [
+  {
+   "name": "badc",
+   "version": "badc 0.5.3 (gcc-compatible, GNU C 4.3.0, git 812a0baaee23)",
+   "flags": []
+  },
+  {
+   "name": "badc -O",
+   "version": "badc 0.5.3 (gcc-compatible, GNU C 4.3.0, git 812a0baaee23)",
+   "flags": [
+    "-O",
+    "-DNDEBUG"
+   ]
+  },
+  {
+   "name": "cl /Od",
+   "version": "Microsoft (R) C/C++ Optimizing Compiler Version 19.52.37029 for x64",
+   "flags": [
+    "/nologo",
+    "/MD",
+    "/Od"
+   ]
+  },
+  {
+   "name": "cl /O2",
+   "version": "Microsoft (R) C/C++ Optimizing Compiler Version 19.52.37029 for x64",
+   "flags": [
+    "/nologo",
+    "/MD",
+    "/O2",
+    "/DNDEBUG"
+   ]
+  },
+  {
+   "name": "cl /O2 /arch:AVX2",
+   "version": "Microsoft (R) C/C++ Optimizing Compiler Version 19.52.37029 for x64",
+   "flags": [
+    "/nologo",
+    "/MD",
+    "/O2",
+    "/DNDEBUG",
+    "/arch:AVX2"
+   ],
+   "level": "x86-64-v3"
+  }
+ ],
+ "fixtures": [
+  "fib.c",
+  "qsort.c",
+  "sieve.c",
+  "munchausen.c",
+  "packet_filter.c",
+  "nbody.c",
+  "spectral_norm.c",
+  "mandelbrot.c",
+  "horner.c",
+  "rk_implicit.c",
+  "h2o_rhf.c",
+  "h2o_vib.c",
+  "fannkuch.c",
+  "nqueens.c",
+  "sudoku.c",
+  "binary_trees.c",
+  "crypto.c",
+  "blake2b.c",
+  "adler32.c",
+  "crc32.c",
+  "compress.c",
+  "stb.c",
+  "sqlite.c",
+  "sqlite_bench.c",
+  "quickjs_bench.c"
+ ],
+ "results": [
+  {
+   "fixture": "fib.c",
+   "compiler": "badc",
+   "run_ms": 223.69,
+   "compile_ms": 243.6,
+   "binary_bytes": 13581,
+   "run_spread": 0.0592,
+   "runs": 9
+  },
+  {
+   "fixture": "fib.c",
+   "compiler": "badc -O",
+   "run_ms": 51.52,
+   "compile_ms": 333.1,
+   "binary_bytes": 12045,
+   "run_spread": 0.2403,
+   "runs": 9
+  },
+  {
+   "fixture": "fib.c",
+   "compiler": "cl /Od",
+   "run_ms": 177.07,
+   "compile_ms": 168.2,
+   "binary_bytes": 10240,
+   "run_spread": 0.0015,
+   "runs": 3
+  },
+  {
+   "fixture": "fib.c",
+   "compiler": "cl /O2",
+   "run_ms": 176.39,
+   "compile_ms": 146.9,
+   "binary_bytes": 9728,
+   "run_spread": 0.0029,
+   "runs": 3
+  },
+  {
+   "fixture": "fib.c",
+   "compiler": "cl /O2 /arch:AVX2",
+   "run_ms": 176.53,
+   "compile_ms": 159.9,
+   "binary_bytes": 10240,
+   "run_spread": 0.0448,
+   "runs": 9
+  },
+  {
+   "fixture": "qsort.c",
+   "compiler": "badc",
+   "run_ms": 225.99,
+   "compile_ms": 255.3,
+   "binary_bytes": 13581,
+   "run_spread": 0.0046,
+   "runs": 3
+  },
+  {
+   "fixture": "qsort.c",
+   "compiler": "badc -O",
+   "run_ms": 143.22,
+   "compile_ms": 329.1,
+   "binary_bytes": 12045,
+   "run_spread": 0.0012,
+   "runs": 3
+  },
+  {
+   "fixture": "qsort.c",
+   "compiler": "cl /Od",
+   "run_ms": 224.87,
+   "compile_ms": 202.6,
+   "binary_bytes": 10240,
+   "run_spread": 0.0075,
+   "runs": 3
+  },
+  {
+   "fixture": "qsort.c",
+   "compiler": "cl /O2",
+   "run_ms": 141.17,
+   "compile_ms": 167.1,
+   "binary_bytes": 10240,
+   "run_spread": 0.0261,
+   "runs": 3
+  },
+  {
+   "fixture": "qsort.c",
+   "compiler": "cl /O2 /arch:AVX2",
+   "run_ms": 139.66,
+   "compile_ms": 178.4,
+   "binary_bytes": 10240,
+   "run_spread": 0.0013,
+   "runs": 3
+  },
+  {
+   "fixture": "sieve.c",
+   "compiler": "badc",
+   "run_ms": 257.35,
+   "compile_ms": 256.1,
+   "binary_bytes": 13581,
+   "run_spread": 0.0141,
+   "runs": 3
+  },
+  {
+   "fixture": "sieve.c",
+   "compiler": "badc -O",
+   "run_ms": 85.24,
+   "compile_ms": 332.7,
+   "binary_bytes": 12045,
+   "run_spread": 0.222,
+   "runs": 9
+  },
+  {
+   "fixture": "sieve.c",
+   "compiler": "cl /Od",
+   "run_ms": 259.88,
+   "compile_ms": 150.8,
+   "binary_bytes": 10240,
+   "run_spread": 0.025,
+   "runs": 3
+  },
+  {
+   "fixture": "sieve.c",
+   "compiler": "cl /O2",
+   "run_ms": 82.81,
+   "compile_ms": 196.8,
+   "binary_bytes": 10240,
+   "run_spread": 0.1722,
+   "runs": 9
+  },
+  {
+   "fixture": "sieve.c",
+   "compiler": "cl /O2 /arch:AVX2",
+   "run_ms": 84.83,
+   "compile_ms": 187.9,
+   "binary_bytes": 10240,
+   "run_spread": 0.1132,
+   "runs": 9
+  },
+  {
+   "fixture": "munchausen.c",
+   "compiler": "badc",
+   "run_ms": 943.39,
+   "compile_ms": 252.7,
+   "binary_bytes": 13599,
+   "run_spread": 0.0067,
+   "runs": 3
+  },
+  {
+   "fixture": "munchausen.c",
+   "compiler": "badc -O",
+   "run_ms": 164.92,
+   "compile_ms": 345.9,
+   "binary_bytes": 12575,
+   "run_spread": 0.069,
+   "runs": 9
+  },
+  {
+   "fixture": "munchausen.c",
+   "compiler": "cl /Od",
+   "run_ms": 762.69,
+   "compile_ms": 167.4,
+   "binary_bytes": 10240,
+   "run_spread": 0.0024,
+   "runs": 3
+  },
+  {
+   "fixture": "munchausen.c",
+   "compiler": "cl /O2",
+   "run_ms": 249.58,
+   "compile_ms": 190.4,
+   "binary_bytes": 10240,
+   "run_spread": 0.048,
+   "runs": 9
+  },
+  {
+   "fixture": "munchausen.c",
+   "compiler": "cl /O2 /arch:AVX2",
+   "run_ms": 249.79,
+   "compile_ms": 168.9,
+   "binary_bytes": 10240,
+   "run_spread": 0.0161,
+   "runs": 3
+  },
+  {
+   "fixture": "packet_filter.c",
+   "compiler": "badc",
+   "run_ms": 262.16,
+   "compile_ms": 250.6,
+   "binary_bytes": 15117,
+   "run_spread": 0.0596,
+   "runs": 9
+  },
+  {
+   "fixture": "packet_filter.c",
+   "compiler": "badc -O",
+   "run_ms": 94.54,
+   "compile_ms": 366.2,
+   "binary_bytes": 12557,
+   "run_spread": 0.0033,
+   "runs": 3
+  },
+  {
+   "fixture": "packet_filter.c",
+   "compiler": "cl /Od",
+   "run_ms": 256.27,
+   "compile_ms": 167.1,
+   "binary_bytes": 12288,
+   "run_spread": 0.0657,
+   "runs": 9
+  },
+  {
+   "fixture": "packet_filter.c",
+   "compiler": "cl /O2",
+   "run_ms": 114.53,
+   "compile_ms": 177.4,
+   "binary_bytes": 11776,
+   "run_spread": 0.1313,
+   "runs": 9
+  },
+  {
+   "fixture": "packet_filter.c",
+   "compiler": "cl /O2 /arch:AVX2",
+   "run_ms": 103.08,
+   "compile_ms": 197.2,
+   "binary_bytes": 11776,
+   "run_spread": 0.1406,
+   "runs": 9
+  },
+  {
+   "fixture": "nbody.c",
+   "compiler": "badc",
+   "run_ms": 681.35,
+   "compile_ms": 261.9,
+   "binary_bytes": 14605,
+   "run_spread": 0.0229,
+   "runs": 3
+  },
+  {
+   "fixture": "nbody.c",
+   "compiler": "badc -O",
+   "run_ms": 280.41,
+   "compile_ms": 330.1,
+   "binary_bytes": 12557,
+   "run_spread": 0.0048,
+   "runs": 3
+  },
+  {
+   "fixture": "nbody.c",
+   "compiler": "cl /Od",
+   "run_ms": 768.68,
+   "compile_ms": 155.4,
+   "binary_bytes": 12800,
+   "run_spread": 0.0551,
+   "runs": 9
+  },
+  {
+   "fixture": "nbody.c",
+   "compiler": "cl /O2",
+   "run_ms": 356.68,
+   "compile_ms": 221.6,
+   "binary_bytes": 13824,
+   "run_spread": 0.0169,
+   "runs": 3
+  },
+  {
+   "fixture": "nbody.c",
+   "compiler": "cl /O2 /arch:AVX2",
+   "run_ms": 328.21,
+   "compile_ms": 249.1,
+   "binary_bytes": 14336,
+   "run_spread": 0.0399,
+   "runs": 9
+  },
+  {
+   "fixture": "spectral_norm.c",
+   "compiler": "badc",
+   "run_ms": 535.17,
+   "compile_ms": 273.2,
+   "binary_bytes": 14093,
+   "run_spread": 0.005,
+   "runs": 3
+  },
+  {
+   "fixture": "spectral_norm.c",
+   "compiler": "badc -O",
+   "run_ms": 197.94,
+   "compile_ms": 332.2,
+   "binary_bytes": 13581,
+   "run_spread": 0.0501,
+   "runs": 9
+  },
+  {
+   "fixture": "spectral_norm.c",
+   "compiler": "cl /Od",
+   "run_ms": 540.2,
+   "compile_ms": 158.0,
+   "binary_bytes": 10752,
+   "run_spread": 0.0125,
+   "runs": 3
+  },
+  {
+   "fixture": "spectral_norm.c",
+   "compiler": "cl /O2",
+   "run_ms": 210.41,
+   "compile_ms": 216.5,
+   "binary_bytes": 11776,
+   "run_spread": 0.0218,
+   "runs": 3
+  },
+  {
+   "fixture": "spectral_norm.c",
+   "compiler": "cl /O2 /arch:AVX2",
+   "run_ms": 202.04,
+   "compile_ms": 210.3,
+   "binary_bytes": 11776,
+   "run_spread": 0.038,
+   "runs": 9
+  },
+  {
+   "fixture": "mandelbrot.c",
+   "compiler": "badc",
+   "run_ms": 719.29,
+   "compile_ms": 275.5,
+   "binary_bytes": 14605,
+   "run_spread": 0.0107,
+   "runs": 3
+  },
+  {
+   "fixture": "mandelbrot.c",
+   "compiler": "badc -O",
+   "run_ms": 266.22,
+   "compile_ms": 344.5,
+   "binary_bytes": 12557,
+   "run_spread": 0.0035,
+   "runs": 3
+  },
+  {
+   "fixture": "mandelbrot.c",
+   "compiler": "cl /Od",
+   "run_ms": 782.14,
+   "compile_ms": 166.0,
+   "binary_bytes": 11264,
+   "run_spread": 0.01,
+   "runs": 3
+  },
+  {
+   "fixture": "mandelbrot.c",
+   "compiler": "cl /O2",
+   "run_ms": 252.1,
+   "compile_ms": 185.3,
+   "binary_bytes": 11264,
+   "run_spread": 0.1455,
+   "runs": 9
+  },
+  {
+   "fixture": "mandelbrot.c",
+   "compiler": "cl /O2 /arch:AVX2",
+   "run_ms": 249.44,
+   "compile_ms": 185.3,
+   "binary_bytes": 11264,
+   "run_spread": 0.0003,
+   "runs": 3
+  },
+  {
+   "fixture": "horner.c",
+   "compiler": "badc",
+   "run_ms": 988.02,
+   "compile_ms": 272.3,
+   "binary_bytes": 15135,
+   "run_spread": 0.023,
+   "runs": 3
+  },
+  {
+   "fixture": "horner.c",
+   "compiler": "badc -O",
+   "run_ms": 208.92,
+   "compile_ms": 358.5,
+   "binary_bytes": 13599,
+   "run_spread": 0.0237,
+   "runs": 3
+  },
+  {
+   "fixture": "horner.c",
+   "compiler": "cl /Od",
+   "run_ms": 1136.81,
+   "compile_ms": 162.5,
+   "binary_bytes": 12288,
+   "run_spread": 0.0288,
+   "runs": 3
+  },
+  {
+   "fixture": "horner.c",
+   "compiler": "cl /O2",
+   "run_ms": 318.12,
+   "compile_ms": 224.3,
+   "binary_bytes": 14848,
+   "run_spread": 0.0008,
+   "runs": 3
+  },
+  {
+   "fixture": "horner.c",
+   "compiler": "cl /O2 /arch:AVX2",
+   "run_ms": 345.8,
+   "compile_ms": 212.0,
+   "binary_bytes": 14848,
+   "run_spread": 0.0241,
+   "runs": 3
+  },
+  {
+   "fixture": "rk_implicit.c",
+   "compiler": "badc",
+   "run_ms": 236.08,
+   "compile_ms": 273.6,
+   "binary_bytes": 16671,
+   "run_spread": 0.0061,
+   "runs": 3
+  },
+  {
+   "fixture": "rk_implicit.c",
+   "compiler": "badc -O",
+   "run_ms": 112.64,
+   "compile_ms": 364.5,
+   "binary_bytes": 14623,
+   "run_spread": 0.0008,
+   "runs": 3
+  },
+  {
+   "fixture": "rk_implicit.c",
+   "compiler": "cl /Od",
+   "run_ms": 209.04,
+   "compile_ms": 172.9,
+   "binary_bytes": 14336,
+   "run_spread": 0.0033,
+   "runs": 3
+  },
+  {
+   "fixture": "rk_implicit.c",
+   "compiler": "cl /O2",
+   "run_ms": 92.48,
+   "compile_ms": 222.5,
+   "binary_bytes": 15872,
+   "run_spread": 0.0028,
+   "runs": 3
+  },
+  {
+   "fixture": "rk_implicit.c",
+   "compiler": "cl /O2 /arch:AVX2",
+   "run_ms": 151.44,
+   "compile_ms": 212.1,
+   "binary_bytes": 15360,
+   "run_spread": 0.0023,
+   "runs": 3
+  },
+  {
+   "fixture": "h2o_rhf.c",
+   "compiler": "badc",
+   "run_ms": 435.95,
+   "compile_ms": 288.1,
+   "binary_bytes": 37241,
+   "run_spread": 0.0375,
+   "runs": 9
+  },
+  {
+   "fixture": "h2o_rhf.c",
+   "compiler": "badc -O",
+   "run_ms": 210.04,
+   "compile_ms": 458.8,
+   "binary_bytes": 31097,
+   "run_spread": 0.0069,
+   "runs": 3
+  },
+  {
+   "fixture": "h2o_rhf.c",
+   "compiler": "cl /Od",
+   "run_ms": 382.77,
+   "compile_ms": 175.0,
+   "binary_bytes": 37376,
+   "run_spread": 0.0158,
+   "runs": 3
+  },
+  {
+   "fixture": "h2o_rhf.c",
+   "compiler": "cl /O2",
+   "run_ms": 213.77,
+   "compile_ms": 704.4,
+   "binary_bytes": 35840,
+   "run_spread": 0.0577,
+   "runs": 9
+  },
+  {
+   "fixture": "h2o_rhf.c",
+   "compiler": "cl /O2 /arch:AVX2",
+   "run_ms": 209.75,
+   "compile_ms": 665.8,
+   "binary_bytes": 34816,
+   "run_spread": 0.0596,
+   "runs": 9
+  },
+  {
+   "fixture": "h2o_vib.c",
+   "compiler": "badc",
+   "run_ms": 438.76,
+   "compile_ms": 292.6,
+   "binary_bytes": 21315,
+   "run_spread": 0.0333,
+   "runs": 9
+  },
+  {
+   "fixture": "h2o_vib.c",
+   "compiler": "badc -O",
+   "run_ms": 120.48,
+   "compile_ms": 408.8,
+   "binary_bytes": 17731,
+   "run_spread": 0.1187,
+   "runs": 9
+  },
+  {
+   "fixture": "h2o_vib.c",
+   "compiler": "cl /Od",
+   "run_ms": 480.93,
+   "compile_ms": 169.8,
+   "binary_bytes": 18432,
+   "run_spread": 0.0189,
+   "runs": 3
+  },
+  {
+   "fixture": "h2o_vib.c",
+   "compiler": "cl /O2",
+   "run_ms": 103.89,
+   "compile_ms": 396.8,
+   "binary_bytes": 27136,
+   "run_spread": 0.0019,
+   "runs": 3
+  },
+  {
+   "fixture": "h2o_vib.c",
+   "compiler": "cl /O2 /arch:AVX2",
+   "run_ms": 94.29,
+   "compile_ms": 400.9,
+   "binary_bytes": 26112,
+   "run_spread": 0.0137,
+   "runs": 3
+  },
+  {
+   "fixture": "fannkuch.c",
+   "compiler": "badc",
+   "run_ms": 359.77,
+   "compile_ms": 282.8,
+   "binary_bytes": 14093,
+   "run_spread": 0.0248,
+   "runs": 3
+  },
+  {
+   "fixture": "fannkuch.c",
+   "compiler": "badc -O",
+   "run_ms": 186.25,
+   "compile_ms": 356.7,
+   "binary_bytes": 12557,
+   "run_spread": 0.0166,
+   "runs": 3
+  },
+  {
+   "fixture": "fannkuch.c",
+   "compiler": "cl /Od",
+   "run_ms": 313.5,
+   "compile_ms": 165.1,
+   "binary_bytes": 11264,
+   "run_spread": 0.0316,
+   "runs": 9
+  },
+  {
+   "fixture": "fannkuch.c",
+   "compiler": "cl /O2",
+   "run_ms": 189.08,
+   "compile_ms": 181.5,
+   "binary_bytes": 11264,
+   "run_spread": 0.0617,
+   "runs": 9
+  },
+  {
+   "fixture": "fannkuch.c",
+   "compiler": "cl /O2 /arch:AVX2",
+   "run_ms": 190.04,
+   "compile_ms": 182.8,
+   "binary_bytes": 11264,
+   "run_spread": 0.0127,
+   "runs": 3
+  },
+  {
+   "fixture": "nqueens.c",
+   "compiler": "badc",
+   "run_ms": 305.92,
+   "compile_ms": 278.8,
+   "binary_bytes": 13581,
+   "run_spread": 0.0241,
+   "runs": 3
+  },
+  {
+   "fixture": "nqueens.c",
+   "compiler": "badc -O",
+   "run_ms": 195.18,
+   "compile_ms": 370.7,
+   "binary_bytes": 12557,
+   "run_spread": 0.039,
+   "runs": 9
+  },
+  {
+   "fixture": "nqueens.c",
+   "compiler": "cl /Od",
+   "run_ms": 304.26,
+   "compile_ms": 161.8,
+   "binary_bytes": 10752,
+   "run_spread": 0.0017,
+   "runs": 3
+  },
+  {
+   "fixture": "nqueens.c",
+   "compiler": "cl /O2",
+   "run_ms": 185.8,
+   "compile_ms": 185.2,
+   "binary_bytes": 11264,
+   "run_spread": 0.0034,
+   "runs": 3
+  },
+  {
+   "fixture": "nqueens.c",
+   "compiler": "cl /O2 /arch:AVX2",
+   "run_ms": 184.9,
+   "compile_ms": 183.8,
+   "binary_bytes": 11264,
+   "run_spread": 0.0464,
+   "runs": 9
+  },
+  {
+   "fixture": "sudoku.c",
+   "compiler": "badc",
+   "run_ms": 364.0,
+   "compile_ms": 294.0,
+   "binary_bytes": 17713,
+   "run_spread": 0.0227,
+   "runs": 3
+  },
+  {
+   "fixture": "sudoku.c",
+   "compiler": "badc -O",
+   "run_ms": 163.14,
+   "compile_ms": 364.3,
+   "binary_bytes": 15665,
+   "run_spread": 0.0144,
+   "runs": 3
+  },
+  {
+   "fixture": "sudoku.c",
+   "compiler": "cl /Od",
+   "run_ms": 327.31,
+   "compile_ms": 169.4,
+   "binary_bytes": 14336,
+   "run_spread": 0.001,
+   "runs": 3
+  },
+  {
+   "fixture": "sudoku.c",
+   "compiler": "cl /O2",
+   "run_ms": 161.48,
+   "compile_ms": 216.6,
+   "binary_bytes": 14848,
+   "run_spread": 0.0484,
+   "runs": 9
+  },
+  {
+   "fixture": "sudoku.c",
+   "compiler": "cl /O2 /arch:AVX2",
+   "run_ms": 163.8,
+   "compile_ms": 213.8,
+   "binary_bytes": 14848,
+   "run_spread": 0.0704,
+   "runs": 9
+  },
+  {
+   "fixture": "binary_trees.c",
+   "compiler": "badc",
+   "run_ms": 608.05,
+   "compile_ms": 277.0,
+   "binary_bytes": 14093,
+   "run_spread": 0.0212,
+   "runs": 3
+  },
+  {
+   "fixture": "binary_trees.c",
+   "compiler": "badc -O",
+   "run_ms": 544.07,
+   "compile_ms": 360.6,
+   "binary_bytes": 12557,
+   "run_spread": 0.0222,
+   "runs": 3
+  },
+  {
+   "fixture": "binary_trees.c",
+   "compiler": "cl /Od",
+   "run_ms": 577.4,
+   "compile_ms": 168.8,
+   "binary_bytes": 10752,
+   "run_spread": 0.0129,
+   "runs": 3
+  },
+  {
+   "fixture": "binary_trees.c",
+   "compiler": "cl /O2",
+   "run_ms": 567.88,
+   "compile_ms": 192.1,
+   "binary_bytes": 11264,
+   "run_spread": 0.0245,
+   "runs": 3
+  },
+  {
+   "fixture": "binary_trees.c",
+   "compiler": "cl /O2 /arch:AVX2",
+   "run_ms": 570.86,
+   "compile_ms": 184.8,
+   "binary_bytes": 11264,
+   "run_spread": 0.0294,
+   "runs": 3
+  },
+  {
+   "fixture": "crypto.c",
+   "compiler": "badc",
+   "run_ms": 1818.97,
+   "compile_ms": 298.6,
+   "binary_bytes": 32525,
+   "run_spread": 0.0026,
+   "runs": 3
+  },
+  {
+   "fixture": "crypto.c",
+   "compiler": "badc -O",
+   "run_ms": 138.46,
+   "compile_ms": 454.9,
+   "binary_bytes": 37169,
+   "run_spread": 0.0057,
+   "runs": 3
+  },
+  {
+   "fixture": "crypto.c",
+   "compiler": "cl /Od",
+   "run_ms": 1452.47,
+   "compile_ms": 225.8,
+   "binary_bytes": 33280,
+   "run_spread": 0.0099,
+   "runs": 3
+  },
+  {
+   "fixture": "crypto.c",
+   "compiler": "cl /O2",
+   "run_ms": 179.43,
+   "compile_ms": 478.5,
+   "binary_bytes": 17408,
+   "run_spread": 0.1083,
+   "runs": 9
+  },
+  {
+   "fixture": "crypto.c",
+   "compiler": "cl /O2 /arch:AVX2",
+   "run_ms": 174.54,
+   "compile_ms": 455.8,
+   "binary_bytes": 18432,
+   "run_spread": 0.0645,
+   "runs": 9
+  },
+  {
+   "fixture": "blake2b.c",
+   "compiler": "badc",
+   "run_ms": 7700.75,
+   "compile_ms": 321.8,
+   "binary_bytes": 27423,
+   "run_spread": 0.0013,
+   "runs": 3
+  },
+  {
+   "fixture": "blake2b.c",
+   "compiler": "badc -O",
+   "run_ms": 227.03,
+   "compile_ms": 438.4,
+   "binary_bytes": 16671,
+   "run_spread": 0.0023,
+   "runs": 3
+  },
+  {
+   "fixture": "blake2b.c",
+   "compiler": "cl /Od",
+   "run_ms": 1272.35,
+   "compile_ms": 437.4,
+   "binary_bytes": 17408,
+   "run_spread": 0.0018,
+   "runs": 3
+  },
+  {
+   "fixture": "blake2b.c",
+   "compiler": "cl /O2",
+   "run_ms": 232.21,
+   "compile_ms": 241.4,
+   "binary_bytes": 14336,
+   "run_spread": 0.0116,
+   "runs": 3
+  },
+  {
+   "fixture": "blake2b.c",
+   "compiler": "cl /O2 /arch:AVX2",
+   "run_ms": 229.16,
+   "compile_ms": 258.6,
+   "binary_bytes": 14848,
+   "run_spread": 0.0224,
+   "runs": 3
+  },
+  {
+   "fixture": "adler32.c",
+   "compiler": "badc",
+   "run_ms": 2237.82,
+   "compile_ms": 304.7,
+   "binary_bytes": 18189,
+   "run_spread": 0.0183,
+   "runs": 3
+  },
+  {
+   "fixture": "adler32.c",
+   "compiler": "badc -O",
+   "run_ms": 53.12,
+   "compile_ms": 403.4,
+   "binary_bytes": 13069,
+   "run_spread": 0.0271,
+   "runs": 3
+  },
+  {
+   "fixture": "adler32.c",
+   "compiler": "cl /Od",
+   "run_ms": 225.57,
+   "compile_ms": 202.3,
+   "binary_bytes": 11264,
+   "run_spread": 0.0012,
+   "runs": 3
+  },
+  {
+   "fixture": "adler32.c",
+   "compiler": "cl /O2",
+   "run_ms": 39.33,
+   "compile_ms": 246.7,
+   "binary_bytes": 12800,
+   "run_spread": 0.0089,
+   "runs": 3
+  },
+  {
+   "fixture": "adler32.c",
+   "compiler": "cl /O2 /arch:AVX2",
+   "run_ms": 39.09,
+   "compile_ms": 263.0,
+   "binary_bytes": 12800,
+   "run_spread": 0.0074,
+   "runs": 3
+  },
+  {
+   "fixture": "crc32.c",
+   "compiler": "badc",
+   "run_ms": 1427.34,
+   "compile_ms": 312.1,
+   "binary_bytes": 20749,
+   "run_spread": 0.0053,
+   "runs": 3
+  },
+  {
+   "fixture": "crc32.c",
+   "compiler": "badc -O",
+   "run_ms": 147.61,
+   "compile_ms": 431.8,
+   "binary_bytes": 13069,
+   "run_spread": 0.0677,
+   "runs": 9
+  },
+  {
+   "fixture": "crc32.c",
+   "compiler": "cl /Od",
+   "run_ms": 238.74,
+   "compile_ms": 193.9,
+   "binary_bytes": 11776,
+   "run_spread": 0.0757,
+   "runs": 9
+  },
+  {
+   "fixture": "crc32.c",
+   "compiler": "cl /O2",
+   "run_ms": 159.98,
+   "compile_ms": 234.5,
+   "binary_bytes": 12288,
+   "run_spread": 0.021,
+   "runs": 3
+  },
+  {
+   "fixture": "crc32.c",
+   "compiler": "cl /O2 /arch:AVX2",
+   "run_ms": 147.61,
+   "compile_ms": 235.3,
+   "binary_bytes": 12288,
+   "run_spread": 0.0024,
+   "runs": 3
+  },
+  {
+   "fixture": "compress.c",
+   "compiler": "badc",
+   "run_ms": 635.32,
+   "compile_ms": 325.0,
+   "binary_bytes": 70485,
+   "run_spread": 0.325,
+   "runs": 9
+  },
+  {
+   "fixture": "compress.c",
+   "compiler": "badc -O",
+   "run_ms": 233.53,
+   "compile_ms": 634.0,
+   "binary_bytes": 47445,
+   "run_spread": 0.026,
+   "runs": 3
+  },
+  {
+   "fixture": "compress.c",
+   "compiler": "cl /Od",
+   "run_ms": 763.31,
+   "compile_ms": 329.2,
+   "binary_bytes": 72192,
+   "run_spread": 0.0182,
+   "runs": 3
+  },
+  {
+   "fixture": "compress.c",
+   "compiler": "cl /O2",
+   "run_ms": 331.68,
+   "compile_ms": 827.6,
+   "binary_bytes": 34816,
+   "run_spread": 0.0899,
+   "runs": 9
+  },
+  {
+   "fixture": "compress.c",
+   "compiler": "cl /O2 /arch:AVX2",
+   "run_ms": 344.61,
+   "compile_ms": 938.9,
+   "binary_bytes": 35328,
+   "run_spread": 0.1402,
+   "runs": 9
+  },
+  {
+   "fixture": "stb.c",
+   "compiler": "badc",
+   "run_ms": 226.0,
+   "compile_ms": 389.1,
+   "binary_bytes": 18701,
+   "run_spread": 0.1391,
+   "runs": 9
+  },
+  {
+   "fixture": "stb.c",
+   "compiler": "badc -O",
+   "run_ms": 40.45,
+   "compile_ms": 459.9,
+   "binary_bytes": 16141,
+   "run_spread": 0.0181,
+   "runs": 3
+  },
+  {
+   "fixture": "stb.c",
+   "compiler": "cl /Od",
+   "run_ms": 182.64,
+   "compile_ms": 298.0,
+   "binary_bytes": 16384,
+   "run_spread": 0.1227,
+   "runs": 9
+  },
+  {
+   "fixture": "stb.c",
+   "compiler": "cl /O2",
+   "run_ms": 54.9,
+   "compile_ms": 207.2,
+   "binary_bytes": 12288,
+   "run_spread": 0.0679,
+   "runs": 9
+  },
+  {
+   "fixture": "stb.c",
+   "compiler": "cl /O2 /arch:AVX2",
+   "run_ms": 51.92,
+   "compile_ms": 371.1,
+   "binary_bytes": 12288,
+   "run_spread": 0.0031,
+   "runs": 3
+  },
+  {
+   "fixture": "sqlite.c",
+   "compiler": "badc",
+   "run_ms": 21.08,
+   "compile_ms": 1649.1,
+   "binary_bytes": 1236826,
+   "run_spread": 0.0223,
+   "runs": 3
+  },
+  {
+   "fixture": "sqlite.c",
+   "compiler": "badc -O",
+   "run_ms": 7.65,
+   "compile_ms": 7689.4,
+   "binary_bytes": 1237850,
+   "run_spread": 0.0118,
+   "runs": 3
+  },
+  {
+   "fixture": "sqlite.c",
+   "compiler": "cl /Od",
+   "run_ms": 16.16,
+   "compile_ms": 843.0,
+   "binary_bytes": 1210880,
+   "run_spread": 0.4317,
+   "runs": 9
+  },
+  {
+   "fixture": "sqlite.c",
+   "compiler": "cl /O2",
+   "run_ms": 7.57,
+   "compile_ms": 14362.9,
+   "binary_bytes": 1034240,
+   "run_spread": 0.1448,
+   "runs": 9
+  },
+  {
+   "fixture": "sqlite.c",
+   "compiler": "cl /O2 /arch:AVX2",
+   "run_ms": 7.42,
+   "compile_ms": 13916.6,
+   "binary_bytes": 1038848,
+   "run_spread": 0.0122,
+   "runs": 3
+  },
+  {
+   "fixture": "sqlite_bench.c",
+   "compiler": "badc",
+   "run_ms": 796.26,
+   "compile_ms": 1592.5,
+   "binary_bytes": 1238874,
+   "run_spread": 0.0203,
+   "runs": 3
+  },
+  {
+   "fixture": "sqlite_bench.c",
+   "compiler": "badc -O",
+   "run_ms": 364.26,
+   "compile_ms": 7188.6,
+   "binary_bytes": 1239898,
+   "run_spread": 0.0104,
+   "runs": 3
+  },
+  {
+   "fixture": "sqlite_bench.c",
+   "compiler": "cl /Od",
+   "run_ms": 706.56,
+   "compile_ms": 771.8,
+   "binary_bytes": 1212928,
+   "run_spread": 0.0138,
+   "runs": 3
+  },
+  {
+   "fixture": "sqlite_bench.c",
+   "compiler": "cl /O2",
+   "run_ms": 368.55,
+   "compile_ms": 13843.4,
+   "binary_bytes": 1035776,
+   "run_spread": 0.0562,
+   "runs": 9
+  },
+  {
+   "fixture": "sqlite_bench.c",
+   "compiler": "cl /O2 /arch:AVX2",
+   "run_ms": 368.43,
+   "compile_ms": 13835.7,
+   "binary_bytes": 1039872,
+   "run_spread": 0.0614,
+   "runs": 9
+  },
+  {
+   "fixture": "quickjs_bench.c",
+   "compiler": "badc",
+   "run_ms": 397.8,
+   "compile_ms": 1466.1,
+   "binary_bytes": 1282505,
+   "run_spread": 0.0511,
+   "runs": 9
+  },
+  {
+   "fixture": "quickjs_bench.c",
+   "compiler": "badc -O",
+   "run_ms": 93.01,
+   "compile_ms": 5948.0,
+   "binary_bytes": 1259977,
+   "run_spread": 0.0149,
+   "runs": 3
+  }
+ ],
+ "provenance": {
+  "source": "measured",
+  "run_id": "48212865008",
+  "url": "https://github.com/kromych/badc/actions/runs/48212865008"
+ }
+}
